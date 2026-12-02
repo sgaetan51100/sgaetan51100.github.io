@@ -80,6 +80,9 @@ details textarea{margin-top:4px}
 .msg.err{color:var(--warn);font-weight:600}
 .msg.ok{color:var(--ok);font-weight:600}
 .warn{background:var(--warnbg);color:var(--warn);padding:9px 11px;border-radius:9px;font-size:14px;margin:10px 0 0}
+.why{background:var(--soft);border-left:4px solid var(--acc);border-radius:9px;padding:10px 12px;margin-top:12px;font-size:14px}
+.why ul{margin:6px 0 0;padding-left:18px}
+.why li{margin-bottom:4px}
 .warn .link{min-height:36px;padding:0;color:inherit;text-decoration:underline}
 .banner{margin:0 0 12px}
 .tot{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:15px;color:var(--muted)}
@@ -461,6 +464,17 @@ async function osrmTable(pts){
 }
 /* départ = 0, chantiers = 1..n, arrivée = n+1 */
 function cost(D,p,n){let c=D[0][p[0]];for(let i=0;i<p.length-1;i++)c+=D[p[i]][p[i+1]];return c+D[p[p.length-1]][n+1];}
+/* Données pour expliquer le choix de l'ordre */
+function greedy(D,n){let cur=0,p=[];const left=new Set(Array.from({length:n},(_,i)=>i+1));
+  while(left.size){let b=-1,bc=Infinity;for(const j of left)if(D[cur][j]<bc){bc=D[cur][j];b=j;}p.push(b);left.delete(b);cur=b;}return p;}
+function explain(D,order,n){
+  if(n<2)return {n};
+  let combos=1;for(let i=2;i<=n;i++)combos*=i;
+  let far=1;for(let k=2;k<=n;k++)if(D[0][k]>D[0][far])far=k;
+  return {n,combos:n<=9?combos:null,best:cost(D,order,n),greedy:cost(D,greedy(D,n),n),
+    typed:cost(D,Array.from({length:n},(_,i)=>i+1),n),farPos:order.indexOf(far),
+    lastLeg:D[order[n-1]][n+1],avgLeg:cost(D,order,n)/(n+1)};
+}
 function solve(D,n){
   const ids=Array.from({length:n},(_,i)=>i+1);
   if(n<=1)return ids;
@@ -562,7 +576,7 @@ function renderResult(){
   let h=`<div class="card"><h2><span class="n">3</span>Ma tournée</h2>
     <div class="tot"><span><b>${fDur(totDur)}</b> de route</span><span><b>${fKm(totDist)}</b></span><span><b>${R.items.length}</b> chantier${R.items.length>1?'s':''}</span></div>
     ${R.mode==='oiseau'?'<p class="warn">Le service de trajets ne répondait pas : ordre estimé à vol d’oiseau. Recalcule un peu plus tard pour un ordre plus sûr.</p>':''}
-    ${stale?'<p class="warn">Ta liste ou ton départ/arrivée a changé depuis le calcul : appuie sur « Calculer la tournée ».</p>':''}
+    ${stale?'<p class="warn">Ta liste ou ton départ/arrivée a changé depuis le calcul : appuie sur « Calculer la tournée ».</p>':whyHtml(R)}
     <ol class="route">
     <li class="pt start"><span class="dot">${R.startGps?I.gps:I.house}</span><div class="body"><div class="addr">Départ : ${esc(R.startName)}</div></div></li>`;
   R.items.forEach((it,i)=>{
@@ -581,6 +595,23 @@ function renderResult(){
       <div class="acts"><a class="waze" href="${wz(R.end)}" target="_blank" rel="noopener">Waze</a></div>
     </div></li></ol></div>`;
   el.innerHTML=h;
+}
+const town=l=>String(l).replace(/^.*\d{5}\s+/,'');
+function whyHtml(R){
+  const W=R.why;if(!W||W.n<2)return '';
+  const L=[],est=R.mode==='oiseau'?' (estimation)':'';
+  L.push(W.combos
+    ?`C’est le <b>temps de route le plus court possible</b>${est} : l’appli a testé les ${W.combos.toLocaleString('fr-FR')} ordres possibles et a gardé le meilleur, <b>${fDur(W.best)}</b> retour compris.`
+    :`L’appli a comparé des milliers d’ordres possibles et a gardé le plus court trouvé${est} : <b>${fDur(W.best)}</b> de route, retour compris.`);
+  const g=W.greedy-W.best;
+  L.push(g>=60?`En allant toujours au chantier le plus proche, tu aurais roulé ${fDur(W.greedy)}, soit <b>${fDur(g)} de plus</b>.`
+    :'Ici, aller toujours au chantier le plus proche donne le même résultat.');
+  const t=W.typed-W.best;
+  if(t>=60&&Math.abs(W.typed-W.greedy)>=60)L.push(`Dans l’ordre où tu les as tapés, ça aurait fait ${fDur(W.typed)} (${fDur(t)} de plus).`);
+  if(W.n>=3&&W.farPos>0&&W.farPos<W.n-1){const f=R.items[W.farPos];
+    L.push(`Le chantier le plus éloigné du départ (n° ${W.farPos+1}, ${esc(town(f.label))}) est placé au milieu : la tournée fait une boucle, sans long trajet à vide à la fin.`);}
+  if(W.lastLeg<W.avgLeg)L.push(`Le dernier chantier est à seulement ${fDur(W.lastLeg)} de l’arrivée : ta fin de journée est courte.`);
+  return `<div class="why"><b>Pourquoi cet ordre ?</b><ul>${L.map(x=>`<li>${x}</li>`).join('')}</ul></div>`;
 }
 function renderBar(){
   const R=S.day.result,bar=$('bar');
@@ -774,7 +805,7 @@ $('calcBtn').addEventListener('click',async()=>{
     for(let i=0;i<seq.length-1;i++)legs.push({dur:M.dur[seq[i]][seq[i+1]],dist:M.dist[seq[i]][seq[i+1]]});
     const endName=S.endId==='other'?ep.label:ep.name;
     S.day.result={items:order.map(k=>{const s=todo[k-1];return {id:s.id,label:s.label,note:s.note,lat:s.lat,lon:s.lon};}),
-      legs,mode,startGps:gps,startName,endName,end:{lat:ep.lat,lon:ep.lon},sig:sig(),at:Date.now()};
+      legs,mode,startGps:gps,startName,endName,end:{lat:ep.lat,lon:ep.lon},sig:sig(),at:Date.now(),why:explain(M.dur,order,todo.length)};
     save();renderAll();
     say(mode==='route'?'Tournée calculée.':'Ordre estimé à vol d’oiseau (service de trajets injoignable).',mode==='route'?'ok':'err');
     $('result').scrollIntoView({behavior:'smooth',block:'start'});
