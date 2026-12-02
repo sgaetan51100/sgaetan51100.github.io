@@ -249,7 +249,7 @@ footer{max-width:640px;margin:0 auto;padding:6px 14px 24px;font-size:13px;color:
       <li>Dans l’appli <b>Fichiers</b>, copie le fichier sur la clé.</li>
     </ol>
     <h3>Restaurer</h3>
-    <p>Sur un nouveau téléphone : ouvre l’appli, appuie ici et choisis le fichier de sauvegarde sur ta clé. Attention, ça remplace tout ce qu’il y a dans l’appli.</p>
+    <p>Choisis un fichier de sauvegarde sur ta clé : ses journées, photos, vidéos et documents <b>s’ajoutent</b> à ce qu’il y a déjà dans l’appli. Rien n’est effacé, et ce qui est déjà là n’est pas ajouté deux fois. Tu peux restaurer plusieurs sauvegardes l’une après l’autre.</p>
     <button type="button" id="restoreBtn" class="btn ghost">Restaurer une sauvegarde</button>
   </section>
 </div>
@@ -850,20 +850,35 @@ $('pickRestore').addEventListener('change',async e=>{
     const len=parseInt(pre.slice(8),10);
     const head=JSON.parse(await file.slice(20,20+len).text());
     if(head.app!=='tournee')throw new Error('format');
-    if(!confirm(`Restaurer la sauvegarde du ${new Date(head.created).toLocaleDateString('fr-FR')} ? Tout ce qu’il y a dans l’appli sera remplacé.`))return;
+    if(!confirm(`Ajouter le contenu de la sauvegarde du ${new Date(head.created).toLocaleDateString('fr-FR')} ? Rien de ce qu’il y a déjà dans l’appli ne sera effacé.`))return;
     try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist();}catch(err){}
-    const base=20+len;
-    await idbClear();
+    const base=20+len,B=normalize(head.state);
+    /* Fusion : on ajoute seulement ce qui manque, sans rien effacer */
+    const known=new Set([...S.history.map(d=>d.id),S.day.id]);
+    const curEmpty=!S.day.stops.length;
+    let nDays=0;
+    for(const d of B.history)if(!known.has(d.id)){S.history.push(d);known.add(d.id);nDays++;}
+    if(B.day.stops.length&&!known.has(B.day.id)){
+      if(curEmpty){S.day=B.day;}
+      else{S.history.push({id:B.day.id,date:B.day.date,stops:B.day.stops,startName:B.day.result?B.day.result.startName:null,endName:B.day.result?B.day.result.endName:null,totDur:null,totDist:null});nDays++;}
+    }
+    S.history.sort((a,b)=>b.date.localeCompare(a.date));
+    const hadPlaces=S.places.length>0;
+    for(const p of B.places)if(!S.places.some(q=>q.id===p.id||(q.label===p.label&&q.name===p.name)))S.places.push(p);
+    if(!hadPlaces){S.startId=B.startId;S.endId=B.endId;}
+    if(!S.endOther&&B.endOther)S.endOther=B.endOther;
+    if(B.lastBackup&&(!S.lastBackup||B.lastBackup>S.lastBackup))S.lastBackup=B.lastBackup;
+    fixSel();save();
+    const todo=head.files.filter(m=>!FILES.has(m.id));
     let i=0;
-    for(const m of head.files){
-      toast(`Restauration ${++i} sur ${head.files.length}…`,'',60000);
+    for(const m of todo){
+      toast(`Ajout des fichiers ${++i} sur ${todo.length}…`,'',60000);
       const rec={id:m.id,stopId:m.stopId,name:m.name,type:m.type,kind:m.kind,at:m.at,blob:file.slice(base+m.off,base+m.off+m.size,m.type),thumb:null};
       if(m.tsize)rec.thumb=file.slice(base+m.toff,base+m.toff+m.tsize,'image/jpeg');
       await idbPut(rec);
     }
-    S=normalize(head.state);fixSel();save();
-    await loadFiles();tab='today';renderAll();
-    toast(`Sauvegarde restaurée : ${pl(head.files.length,'fichier')}.`,'ok',5000);
+    await loadFiles();tab='hist';renderAll();
+    toast(nDays||todo.length?`Sauvegarde ajoutée : ${pl(nDays,'journée')}, ${pl(todo.length,'fichier')}.`:'Tout ce qu’il y a dans cette sauvegarde est déjà dans l’appli.','ok',6000);
   }catch(err){
     toast(err&&err.name==='QuotaExceededError'?'Plus assez de place dans le téléphone pour tout restaurer.':'Ce fichier n’est pas une sauvegarde de Tournée.','err',6000);
   }
