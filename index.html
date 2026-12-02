@@ -223,18 +223,6 @@ footer{max-width:640px;margin:0 auto;padding:6px 14px 24px;font-size:13px;color:
     <h2>Historique</h2>
     <div id="histList"></div>
   </section>
-  <section class="card" id="purgeBox">
-    <h2>Faire le ménage</h2>
-    <p class="note">Supprime les vieilles journées et leurs photos, vidéos et documents. Pense à faire une sauvegarde avant si tu veux les garder sur ta clé.</p>
-    <span class="lbl">Supprimer les journées de plus de :</span>
-    <div class="chips" id="purgeChips">
-      <button type="button" data-m="1" aria-pressed="false">1 mois</button>
-      <button type="button" data-m="3" aria-pressed="true">3 mois</button>
-      <button type="button" data-m="6" aria-pressed="false">6 mois</button>
-      <button type="button" data-m="12" aria-pressed="false">1 an</button>
-    </div>
-    <button type="button" id="purgeBtn" class="btn ghost danger"></button>
-  </section>
 </div>
 
 <div id="v-save" hidden>
@@ -597,18 +585,7 @@ function renderBar(){
   }
   $('barIn').innerHTML=h;bar.hidden=false;document.body.classList.add('hasbar');
 }
-let purgeM=3;
-function purgeCut(){const d=new Date();d.setMonth(d.getMonth()-purgeM);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
-const purgeDays=()=>{const c=purgeCut();return S.history.filter(d=>d.date<c);};
-function renderPurge(){
-  $('purgeBox').hidden=!S.history.length;
-  for(const b of $('purgeChips').querySelectorAll('button'))b.setAttribute('aria-pressed',String(+b.dataset.m===purgeM));
-  const n=purgeDays().length;
-  $('purgeBtn').textContent=n?`Supprimer ${pl(n,'journée')}`:'Aucune journée aussi ancienne';
-  $('purgeBtn').disabled=!n;
-}
 function renderHist(){
-  renderPurge();
   const H=S.history;
   if(!H.length){$('histList').innerHTML='<p class="empty">Aucune journée rangée pour l’instant. Le soir, appuie sur « Terminer la journée » dans l’onglet Aujourd’hui.</p>';return;}
   $('histList').innerHTML=H.map(d=>{
@@ -727,16 +704,6 @@ document.addEventListener('click',async e=>{
     if(!confirm(`Supprimer la journée du ${fDate(day.date).toLowerCase()}${ids.length?` et ses ${pl(ids.length,'fichier')}`:''} ? C’est définitif.`))return;
     await removeFiles(ids);S.history=S.history.filter(x=>x.id!==d.delday);save();renderAll();toast('Journée supprimée.','ok');
   }
-});
-$('purgeChips').addEventListener('click',e=>{const b=e.target.closest('button[data-m]');if(!b)return;purgeM=+b.dataset.m;renderPurge();});
-$('purgeBtn').addEventListener('click',async()=>{
-  const days=purgeDays();if(!days.length)return;
-  const ids=days.flatMap(d=>d.stops.flatMap(s=>filesOf(s.id).map(f=>f.id)));
-  if(!confirm(`Supprimer ${pl(days.length,'journée')} de plus de ${purgeM===12?'1 an':purgeM+' mois'}${ids.length?` et ${pl(ids.length,'fichier')}`:''} ? C’est définitif.`))return;
-  await removeFiles(ids);
-  const gone=new Set(days.map(d=>d.id));
-  S.history=S.history.filter(d=>!gone.has(d.id));save();renderAll();
-  toast(`${pl(days.length,'journée')} supprimée${days.length>1?'s':''}.`,'ok');
 });
 $('histList').addEventListener('toggle',e=>{const el=e.target;if(!el.dataset||!el.dataset.day)return;if(el.open)openDays.add(el.dataset.day);else openDays.delete(el.dataset.day);},true);
 for(const id of ['pickMedia','pickDoc'])$(id).addEventListener('change',async e=>{
