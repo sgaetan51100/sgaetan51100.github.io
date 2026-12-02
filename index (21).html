@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0f3d4a">
+<meta name="mobile-web-app-capable" content="yes">
+<title>Tournée</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f3d4a'/%3E%3Cpath d='M16 46 C22 30 42 38 48 18' stroke='%23ffc527' stroke-width='5' fill='none' stroke-linecap='round' stroke-dasharray='2 9'/%3E%3Ccircle cx='16' cy='46' r='6' fill='%23ffc527'/%3E%3Ccircle cx='48' cy='18' r='6' fill='%23fff'/%3E%3C/svg%3E">
+<style>
+/* VOICE  : outil de terrain, clair et direct, gros boutons pour le pouce
+   IDEA   : une feuille de tournée de technicien, bandeau « porte industrielle »
+   PICTURE: la tournée elle-même, une ligne d'étapes numérotées
+   COLOUR : bleu pétrole, jaune sécurité, bleu « y aller »
+   LAYOUT : une colonne, maison > chantiers > calcul > tournée, barre « Prochain » en bas */
+:root{color-scheme:light dark;
+--bg:#eef1f3;--card:#fff;--ink:#14191d;--muted:#5b666e;--line:#d6dde2;--soft:#f3f6f8;
+--brand:#0f3d4a;--acc:#ffc527;--go:#0a74b3;--ok:#237a45;--warn:#9a4505;--warnbg:#fff1dc}
+@media (prefers-color-scheme:dark){:root{
+--bg:#0d1215;--card:#172027;--ink:#e6ecef;--muted:#9aa8b0;--line:#2a363d;--soft:#1e2930;
+--brand:#0b2e37;--go:#2b97d8;--ok:#43b56f;--warn:#ffb468;--warnbg:#2f2215}}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-tap-highlight-color:transparent;overflow-x:clip}
+body.hasbar{padding-bottom:96px}
+.top{background:var(--brand);color:#fff;padding:18px max(16px,4vw) 14px}
+.top-in{max-width:640px;margin:0 auto}
+.top h1{margin:0;font-size:32px;line-height:1.05;font-weight:800;letter-spacing:-.01em;display:flex;align-items:baseline;gap:10px}
+.ver{font-size:13px;font-weight:600;opacity:.65}
+.top p{margin:6px 0 0;font-size:15px;opacity:.85}
+.stripe{height:9px;background:repeating-linear-gradient(-45deg,#ffc527 0 11px,#1b1f23 11px 22px)}
+main{max-width:640px;margin:0 auto;padding:14px 12px 8px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}
+h2{margin:0 0 10px;font-size:18px;line-height:1.2}
+h2 .n{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--brand);color:#fff;font-size:14px;margin-right:8px;vertical-align:1px}
+h2 small{font-weight:600;color:var(--muted);font-size:15px}
+input,textarea{width:100%;font:inherit;font-size:16px;padding:12px;border:1.5px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
+textarea{resize:vertical}
+input:focus,textarea:focus{outline:none;border-color:var(--go);box-shadow:0 0 0 3px color-mix(in srgb,var(--go) 25%,transparent)}
+.field{margin-bottom:8px}
+.sugs{display:flex;flex-direction:column;margin-top:4px;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.sugs:empty{display:none}
+.sugs button{text-align:left;padding:11px 12px;border:0;border-top:1px solid var(--line);background:var(--soft);color:var(--ink);font:inherit;font-size:15px;min-height:44px;cursor:pointer}
+.sugs button:first-child{border-top:0}
+.btn{display:block;width:100%;min-height:48px;border:0;border-radius:12px;background:var(--brand);color:#fff;font:inherit;font-weight:700;font-size:16px;margin-top:8px;cursor:pointer;padding:0 14px}
+.btn.big{min-height:58px;font-size:18px;background:var(--acc);color:#14191d;box-shadow:0 3px 0 #c39210;margin-top:4px}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.btn.danger{color:var(--warn)}
+.btn:disabled{opacity:.55}
+button:focus-visible,a:focus-visible{outline:3px solid var(--go);outline-offset:2px}
+.saved{display:flex;gap:8px;align-items:center;justify-content:space-between;padding:6px 6px 6px 12px;background:var(--soft);border-radius:10px}
+.saved span{font-weight:600}
+.link{flex:none;border:0;background:none;color:var(--go);font:inherit;font-weight:700;min-height:44px;padding:0 8px;cursor:pointer}
+.lbl{display:block;font-size:14px;color:var(--muted);margin:12px 0 4px}
+.seg{display:flex;gap:4px;background:var(--soft);padding:4px;border-radius:12px}
+.seg button{flex:1;min-height:44px;border:0;border-radius:9px;background:transparent;color:var(--muted);font:inherit;font-weight:600;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.18)}
+details{margin-top:10px}
+summary{cursor:pointer;color:var(--go);font-weight:700;min-height:44px;display:flex;align-items:center}
+details textarea{margin-top:4px}
+.stops{list-style:none;margin:12px 0 0;padding:0}
+.stops li{display:flex;gap:8px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}
+.stops .st{flex:1}
+.st b{display:block;font-weight:600}
+.st i,.st em{display:block;font-style:normal;font-size:14px;color:var(--muted)}
+.st em{color:var(--warn)}
+.stops li.done b{text-decoration:line-through;color:var(--muted)}
+.tag{font-size:12px;font-weight:700;color:var(--ok)}
+.x{flex:none;width:44px;height:44px;border:0;border-radius:10px;background:transparent;color:var(--muted);font-size:20px;cursor:pointer}
+.empty{color:var(--muted);font-size:15px}
+.msg{min-height:1.5em;margin:10px 2px;font-size:15px}
+.msg.err{color:var(--warn);font-weight:600}
+.msg.ok{color:var(--ok);font-weight:600}
+.warn{background:var(--warnbg);color:var(--warn);padding:9px 11px;border-radius:9px;font-size:14px;margin:10px 0 0}
+.tot{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:15px;color:var(--muted)}
+.tot b{font-size:22px;color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}
+.route{list-style:none;margin:14px 0 0;padding:0}
+.pt{display:flex;gap:12px;position:relative;padding-bottom:12px}
+.pt::before{content:"";position:absolute;left:17px;top:38px;bottom:0;width:3px;border-radius:2px;background:var(--line)}
+.pt:last-child::before{display:none}
+.dot{flex:none;width:37px;height:37px;border-radius:50%;display:grid;place-items:center;background:var(--brand);color:#fff;font-weight:800;font-size:16px;font-variant-numeric:tabular-nums}
+.dot svg{width:19px;height:19px}
+.pt.next .dot{background:var(--acc);color:#14191d}
+.pt.done .dot{background:var(--ok)}
+.body{flex:1;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:9px 12px 11px}
+.pt.start .body{background:transparent;border-color:transparent;padding-top:7px}
+.pt.next .body{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc)}
+.pt.done .addr{text-decoration:line-through;color:var(--muted)}
+.leg{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+.addr{font-weight:700}
+.note{font-size:14px;color:var(--muted)}
+.badge{display:inline-block;font-size:12px;font-weight:800;background:var(--acc);color:#14191d;border-radius:6px;padding:1px 7px;margin-left:6px;vertical-align:2px}
+.acts{display:flex;gap:8px;margin-top:9px}
+.waze{flex:1;display:grid;place-items:center;min-height:46px;border-radius:10px;background:var(--go);color:#fff;font-weight:800;text-decoration:none;padding:0 16px;white-space:nowrap}
+.fait{flex:1;min-height:46px;border-radius:10px;border:1.5px solid var(--line);background:transparent;color:var(--ink);font:inherit;font-weight:700;cursor:pointer;white-space:nowrap;padding:0 12px}
+.fait[aria-pressed=true]{background:var(--ok);border-color:var(--ok);color:#fff}
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:5;background:var(--brand);color:#fff;box-shadow:0 -4px 16px rgba(0,0,0,.25)}
+.bar[hidden]{display:none}
+.bar-in{max-width:640px;margin:0 auto;display:flex;gap:8px;align-items:center;padding:10px 12px calc(10px + env(safe-area-inset-bottom))}
+.bar .bt{flex:1}
+.bar small{display:block;font-size:13px;opacity:.75}
+.bar .bt span{display:block;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar .waze,.bar .fait{flex:none}
+.bar .fait{color:#fff;border-color:rgba(255,255,255,.45)}
+footer{max-width:640px;margin:0 auto;padding:6px 14px 24px;font-size:13px;color:var(--muted)}
+@media (prefers-reduced-motion:no-preference){.pt.next .body{transition:box-shadow .2s}}
+</style>
+</head>
+<body>
+<header class="top"><div class="top-in">
+  <h1>Tournée <span class="ver">v1</span></h1>
+  <p>Le meilleur ordre pour tes chantiers, retour maison compris.</p>
+</div></header>
+<div class="stripe"></div>
+
+<main>
+  <section class="card">
+    <h2><span class="n">1</span>Ma maison</h2>
+    <div id="homeView"></div>
+    <div id="homeEdit">
+      <div class="field">
+        <input id="homeIn" placeholder="Adresse de ta maison" autocomplete="off" enterkeyhint="done">
+        <div class="sugs" id="homeSug"></div>
+      </div>
+      <button id="homeBtn" class="btn">Enregistrer ma maison</button>
+    </div>
+    <span class="lbl">Je pars de :</span>
+    <div class="seg" id="seg">
+      <button type="button" data-mode="home">Ma maison</button>
+      <button type="button" data-mode="gps">Ma position GPS</button>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2><span class="n">2</span>Chantiers du jour <small id="count"></small></h2>
+    <div class="field">
+      <input id="stopIn" placeholder="Adresse du chantier" autocomplete="off" enterkeyhint="next">
+      <div class="sugs" id="stopSug"></div>
+    </div>
+    <input id="noteIn" placeholder="Note : client, porte… (facultatif)" autocomplete="off" enterkeyhint="done">
+    <button id="addBtn" class="btn">Ajouter le chantier</button>
+    <details id="bulk">
+      <summary>Coller plusieurs adresses d’un coup</summary>
+      <textarea id="bulkIn" rows="5" placeholder="Une adresse par ligne"></textarea>
+      <button id="bulkBtn" class="btn ghost">Ajouter toutes ces adresses</button>
+    </details>
+    <ul class="stops" id="stops"></ul>
+  </section>
+
+  <button id="calcBtn" class="btn big">Calculer la tournée</button>
+  <p id="msg" class="msg" role="status" aria-live="polite"></p>
+
+  <section id="result"></section>
+
+  <button id="resetBtn" class="btn ghost danger">Nouvelle journée (vider les chantiers)</button>
+</main>
+
+<footer>Tes adresses restent enregistrées sur ce téléphone. Adresses : IGN Géoplateforme · Trajets : OSRM · Données © contributeurs OpenStreetMap.</footer>
+
+<div class="bar" id="bar" hidden><div class="bar-in" id="barIn"></div></div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const KEY='tournee_v1';
+const HOUSE='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3 2 11.5h3V21h5.5v-6h3v6H19v-9.5h3z"/></svg>';
+let S={home:null,startMode:'home',stops:[],result:null};
+try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&typeof s==='object')S=Object.assign(S,s);}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+let editingHome=!S.home;
+
+function say(t,kind){const m=$('msg');m.textContent=t||'';m.className='msg'+(kind?' '+kind:'');}
+
+/* ---------- Recherche d'adresses ---------- */
+function fetchT(url,ms){const c=new AbortController();const t=setTimeout(()=>c.abort(),ms);return fetch(url,{signal:c.signal}).finally(()=>clearTimeout(t));}
+
+async function geopf(q,limit,auto,bias){
+  const p=new URLSearchParams({q:q.slice(0,200),limit:String(limit)});
+  if(auto)p.set('autocomplete','1');
+  if(bias&&S.home){p.set('lat',S.home.lat.toFixed(5));p.set('lon',S.home.lon.toFixed(5));}
+  const r=await fetchT('https://data.geopf.fr/geocodage/search?'+p,8000);
+  if(!r.ok)throw new Error('geopf '+r.status);
+  const j=await r.json();
+  return (j.features||[]).filter(f=>f&&f.geometry&&f.properties).map(f=>({
+    label:f.properties.label,
+    lat:+f.geometry.coordinates[1],lon:+f.geometry.coordinates[0],
+    check:(f.properties.score??1)<0.5||f.properties.type==='municipality'}));
+}
+let lastNomi=0;
+async function nomi(q,limit){
+  const wait=lastNomi+1100-Date.now();if(wait>0)await sleep(wait);lastNomi=Date.now();
+  const p=new URLSearchParams({q,format:'jsonv2',limit:String(limit),countrycodes:'fr','accept-language':'fr'});
+  const r=await fetchT('https://nominatim.openstreetmap.org/search?'+p,10000);
+  if(!r.ok)throw new Error('nominatim');
+  const j=await r.json();
+  return j.map(x=>({label:String(x.display_name).split(', ').slice(0,4).join(', '),lat:+x.lat,lon:+x.lon,check:false}));
+}
+/* Renvoie une liste (vide = introuvable) ou null (pas de réseau). */
+async function geocode(q,limit,auto){
+  let reached=false;
+  for(const bias of [true,false]){
+    try{const a=await geopf(q,limit,auto,bias);reached=true;if(a.length||auto)return a;break;}catch(e){}
+  }
+  if(auto)return [];
+  try{return await nomi(q,limit);}catch(e){return reached?[]:null;}
+}
+
+function addrField(inp,box,onPick){
+  let timer=null,seq=0;
+  inp.addEventListener('input',()=>{
+    inp._pick=null;clearTimeout(timer);
+    const q=inp.value.trim();
+    if(q.length<4){seq++;box.innerHTML='';return;}
+    timer=setTimeout(async()=>{
+      const my=++seq;
+      const res=await geocode(q,5,true);
+      if(my!==seq)return;
+      box._res=res||[];
+      box.innerHTML=box._res.map((r,i)=>`<button type="button" data-i="${i}">${esc(r.label)}</button>`).join('');
+    },350);
+  });
+  box.addEventListener('click',e=>{
+    const b=e.target.closest('button[data-i]');if(!b)return;
+    const r=box._res[+b.dataset.i];if(!r)return;
+    seq++;inp.value=r.label;inp._pick=r;box.innerHTML='';
+    onPick&&onPick(r);
+  });
+}
+async function resolve(inp){
+  const q=inp.value.trim();
+  if(!q){say('Tape une adresse.','err');return null;}
+  if(inp._pick&&inp._pick.label===q)return inp._pick;
+  say('Je cherche l’adresse…');
+  const res=await geocode(q,1,false);
+  if(res===null){say('Pas de connexion internet ? Réessaie dans un instant.','err');return null;}
+  if(!res.length){say('Adresse introuvable : vérifie-la ou choisis-la dans la liste qui s’affiche.','err');return null;}
+  say('');
+  return res[0];
+}
+
+/* ---------- Trajets ---------- */
+function hav(a,b){const R=6371000,k=Math.PI/180,dLa=(b.lat-a.lat)*k,dLo=(b.lon-a.lon)*k;
+  const h=Math.sin(dLa/2)**2+Math.cos(a.lat*k)*Math.cos(b.lat*k)*Math.sin(dLo/2)**2;return 2*R*Math.asin(Math.sqrt(h));}
+function crowMatrix(pts){
+  const dist=pts.map(a=>pts.map(b=>hav(a,b)*1.3));
+  return {dist,dur:dist.map(r=>r.map(d=>d/(60/3.6)))};
+}
+async function osrmTable(pts){
+  const c=pts.map(p=>p.lon.toFixed(6)+','+p.lat.toFixed(6)).join(';');
+  try{
+    const r=await fetchT('https://router.project-osrm.org/table/v1/driving/'+c+'?annotations=duration,distance',20000);
+    if(!r.ok)return null;
+    const j=await r.json();
+    if(j.code!=='Ok'||!Array.isArray(j.durations))return null;
+    const cr=crowMatrix(pts);
+    const fix=(A,B)=>B.map((row,i)=>row.map((v,k)=>(A&&A[i]&&A[i][k]!=null)?A[i][k]:v));
+    return {dur:fix(j.durations,cr.dur),dist:fix(j.distances,cr.dist)};
+  }catch(e){return null;}
+}
+
+/* ---------- Meilleur ordre : départ = 0, chantiers = 1..n, arrivée = n+1 ---------- */
+function cost(D,p,n){let c=D[0][p[0]];for(let i=0;i<p.length-1;i++)c+=D[p[i]][p[i+1]];return c+D[p[p.length-1]][n+1];}
+function solve(D,n){
+  const ids=Array.from({length:n},(_,i)=>i+1);
+  if(n<=1)return ids;
+  if(n<=9){
+    let best=Infinity,bp=ids;const used=new Array(n+2).fill(false),path=[];
+    const rec=(cur,c)=>{
+      if(c>=best)return;
+      if(path.length===n){const t=c+D[cur][n+1];if(t<best){best=t;bp=path.slice();}return;}
+      for(let j=1;j<=n;j++)if(!used[j]){used[j]=true;path.push(j);rec(j,c+D[cur][j]);path.pop();used[j]=false;}
+    };
+    rec(0,0);return bp;
+  }
+  let cur=0,p=[];const left=new Set(ids);
+  while(left.size){let b=-1,bc=Infinity;for(const j of left)if(D[cur][j]<bc){bc=D[cur][j];b=j;}p.push(b);left.delete(b);cur=b;}
+  let best=cost(D,p,n),better=true,guard=0;
+  while(better&&guard++<200){
+    better=false;
+    for(let i=0;i<n-1;i++)for(let k=i+1;k<n;k++){
+      const q=p.slice(0,i).concat(p.slice(i,k+1).reverse(),p.slice(k+1));const c=cost(D,q,n);
+      if(c<best-1e-6){p=q;best=c;better=true;}
+    }
+    for(let len=1;len<=3;len++)for(let i=0;i+len<=n;i++){
+      const seg=p.slice(i,i+len),rest=p.slice(0,i).concat(p.slice(i+len));
+      for(let j=0;j<=rest.length;j++){if(j===i)continue;
+        const q=rest.slice(0,j).concat(seg,rest.slice(j));const c=cost(D,q,n);
+        if(c<best-1e-6){p=q;best=c;better=true;break;}
+      }
+    }
+  }
+  return p;
+}
+
+function getPos(){return new Promise((res,rej)=>{
+  if(!navigator.geolocation)return rej(new Error('no geo'));
+  navigator.geolocation.getCurrentPosition(p=>res({lat:p.coords.latitude,lon:p.coords.longitude}),rej,{enableHighAccuracy:true,timeout:15000,maximumAge:60000});
+});}
+
+/* ---------- Affichage ---------- */
+const fDur=s=>{const m=Math.max(1,Math.round(s/60));if(m<60)return m+' min';const h=Math.floor(m/60),r=m%60;return h+' h '+String(r).padStart(2,'0');};
+const fKm=m=>m<1000?'moins d’1 km':(m<10000?(m/1000).toFixed(1).replace('.',','):Math.round(m/1000))+' km';
+const wz=p=>`https://waze.com/ul?ll=${p.lat.toFixed(6)},${p.lon.toFixed(6)}&navigate=yes`;
+const sig=()=>JSON.stringify([S.home&&[S.home.lat,S.home.lon],S.startMode,S.stops.map(s=>s.id)]);
+const byId=()=>Object.fromEntries(S.stops.map(s=>[s.id,s]));
+
+function renderHome(){
+  if(S.home&&!editingHome){
+    $('homeView').innerHTML=`<div class="saved"><span>${esc(S.home.label)}</span><button type="button" class="link" id="homeChg">Changer</button></div>`;
+    $('homeEdit').hidden=true;
+  }else{
+    $('homeView').innerHTML='';$('homeEdit').hidden=false;
+  }
+  for(const b of $('seg').querySelectorAll('button'))b.setAttribute('aria-pressed',String(b.dataset.mode===S.startMode));
+}
+function renderStops(){
+  const n=S.stops.length,d=S.stops.filter(s=>s.done).length;
+  $('count').textContent=n?`(${n}${d?`, ${d} fait${d>1?'s':''}`:''})`:'';
+  $('stops').innerHTML=n?S.stops.map(s=>`<li class="${s.done?'done':''}"><div class="st"><b>${esc(s.label)}</b>${s.note?`<i>${esc(s.note)}</i>`:''}${s.check?'<em>Seule la commune a été trouvée : vérifie l’adresse</em>':''}${s.done?'<span class="tag">Fait</span>':''}</div><button type="button" class="x" data-del="${esc(s.id)}" aria-label="Supprimer ce chantier">✕</button></li>`).join('')
+    :'<li class="empty">Aucun chantier pour l’instant.</li>';
+}
+function renderResult(){
+  const R=S.result,el=$('result');
+  if(!R||!R.items){el.innerHTML='';return;}
+  const B=byId(),isDone=s=>!B[s.id]||B[s.id].done;
+  const stale=R.sig!==sig();
+  const totDur=R.legs.reduce((a,l)=>a+l.dur,0),totDist=R.legs.reduce((a,l)=>a+l.dist,0);
+  const next=R.items.findIndex(s=>!isDone(s));
+  let h=`<div class="card"><h2><span class="n">3</span>Ma tournée</h2>
+    <div class="tot"><span><b>${fDur(totDur)}</b> de route</span><span><b>${fKm(totDist)}</b></span><span><b>${R.items.length}</b> chantier${R.items.length>1?'s':''}</span></div>
+    ${R.mode==='oiseau'?'<p class="warn">Le service de trajets ne répondait pas : ordre estimé à vol d’oiseau. Recalcule un peu plus tard pour un ordre plus sûr.</p>':''}
+    ${stale?'<p class="warn">Ta liste a changé depuis le calcul : appuie sur « Calculer la tournée ».</p>':''}
+    <ol class="route">
+    <li class="pt start"><span class="dot">${R.startGps?'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="5"/></svg>':HOUSE}</span><div class="body"><div class="addr">Départ : ${R.startGps?'ma position':'ma maison'}</div></div></li>`;
+  R.items.forEach((s,i)=>{
+    const l=R.legs[i],done=isDone(s),gone=!B[s.id];
+    h+=`<li class="pt${done?' done':''}${i===next?' next':''}"><span class="dot">${i+1}</span><div class="body">
+      <div class="leg">${fDur(l.dur)} · ${fKm(l.dist)}</div>
+      <div class="addr">${esc(s.label)}${i===next?'<span class="badge">Prochain</span>':''}</div>
+      ${s.note?`<div class="note">${esc(s.note)}</div>`:''}
+      ${gone?'<div class="note">Chantier supprimé de la liste</div>':`<div class="acts"><a class="waze" href="${wz(s)}" target="_blank" rel="noopener">Waze</a><button type="button" class="fait" data-done="${esc(s.id)}" aria-pressed="${done}">${done?'Fait ✓':'Marquer fait'}</button></div>`}
+    </div></li>`;
+  });
+  const lb=R.legs[R.items.length];
+  h+=`<li class="pt${next===-1?' next':''}"><span class="dot">${HOUSE}</span><div class="body">
+      <div class="leg">${fDur(lb.dur)} · ${fKm(lb.dist)}</div>
+      <div class="addr">Retour maison${next===-1?'<span class="badge">Prochain</span>':''}</div>
+      <div class="acts"><a class="waze" href="${wz(R.end)}" target="_blank" rel="noopener">Waze</a></div>
+    </div></li></ol></div>`;
+  el.innerHTML=h;
+}
+function renderBar(){
+  const R=S.result,bar=$('bar');
+  if(!R||!R.items||!R.items.length){bar.hidden=true;document.body.classList.remove('hasbar');return;}
+  const B=byId(),i=R.items.findIndex(s=>B[s.id]&&!B[s.id].done);
+  let h;
+  if(i===-1){
+    h=`<div class="bt"><small>Tous les chantiers sont faits</small><span>Retour maison</span></div><a class="waze" href="${wz(R.end)}" target="_blank" rel="noopener">Waze</a>`;
+  }else{
+    const s=R.items[i];
+    h=`<div class="bt"><small>Prochain : n° ${i+1}</small><span>${esc(s.label)}</span></div><a class="waze" href="${wz(s)}" target="_blank" rel="noopener">Waze</a><button type="button" class="fait" data-done="${esc(s.id)}" aria-pressed="false">Fait</button>`;
+  }
+  $('barIn').innerHTML=h;bar.hidden=false;document.body.classList.add('hasbar');
+}
+function renderAll(){renderHome();renderStops();renderResult();renderBar();}
+
+/* ---------- Actions ---------- */
+addrField($('homeIn'),$('homeSug'),r=>setHome(r));
+addrField($('stopIn'),$('stopSug'),()=>$('noteIn').focus());
+
+function setHome(p){
+  S.home={label:p.label,lat:p.lat,lon:p.lon};editingHome=false;
+  $('homeIn').value='';$('homeIn')._pick=null;$('homeSug').innerHTML='';
+  save();renderAll();say('Maison enregistrée.','ok');
+}
+$('homeBtn').addEventListener('click',async()=>{
+  const b=$('homeBtn');b.disabled=true;const p=await resolve($('homeIn'));b.disabled=false;
+  if(p)setHome(p);
+});
+$('homeIn').addEventListener('keydown',e=>{if(e.key==='Enter')$('homeBtn').click();});
+$('homeView').addEventListener('click',e=>{
+  if(e.target.id!=='homeChg')return;
+  editingHome=true;renderHome();$('homeIn').value=S.home?S.home.label:'';$('homeIn').focus();
+});
+$('seg').addEventListener('click',e=>{
+  const b=e.target.closest('button[data-mode]');if(!b)return;
+  S.startMode=b.dataset.mode;save();renderAll();
+});
+
+async function addStop(){
+  const b=$('addBtn');b.disabled=true;
+  const p=await resolve($('stopIn'));b.disabled=false;
+  if(!p)return;
+  S.stops.push({id:uid(),label:p.label,lat:p.lat,lon:p.lon,note:$('noteIn').value.trim(),check:!!p.check,done:false});
+  $('stopIn').value='';$('stopIn')._pick=null;$('noteIn').value='';$('stopSug').innerHTML='';
+  save();renderAll();say('Chantier ajouté ('+S.stops.length+').','ok');
+}
+$('addBtn').addEventListener('click',addStop);
+$('stopIn').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('noteIn').focus();}});
+$('noteIn').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();addStop();}});
+
+$('bulkBtn').addEventListener('click',async()=>{
+  const lines=$('bulkIn').value.split('\n').map(s=>s.trim()).filter(Boolean);
+  if(!lines.length){say('Colle d’abord tes adresses, une par ligne.','err');return;}
+  const b=$('bulkBtn');b.disabled=true;
+  const fail=[];let ok=0,offline=false;
+  for(let i=0;i<lines.length;i++){
+    say(`Recherche ${i+1} sur ${lines.length}…`);
+    const res=await geocode(lines[i],1,false);
+    if(res===null)offline=true;
+    if(res&&res.length){const p=res[0];S.stops.push({id:uid(),label:p.label,lat:p.lat,lon:p.lon,note:'',check:!!p.check,done:false});ok++;}
+    else fail.push(lines[i]);
+    await sleep(120);
+  }
+  b.disabled=false;$('bulkIn').value=fail.join('\n');
+  save();renderAll();
+  if(!fail.length){say(`${ok} adresse${ok>1?'s':''} ajoutée${ok>1?'s':''}.`,'ok');$('bulk').open=false;}
+  else say(`${ok} ajoutée${ok>1?'s':''}. ${fail.length} non trouvée${fail.length>1?'s':''} : ${offline?'connexion coupée ? ':''}elles sont restées dans la case, corrige-les.`,'err');
+});
+
+document.addEventListener('click',e=>{
+  const del=e.target.closest('[data-del]');
+  if(del){S.stops=S.stops.filter(s=>s.id!==del.dataset.del);save();renderAll();return;}
+  const dn=e.target.closest('[data-done]');
+  if(dn){const s=S.stops.find(x=>x.id===dn.dataset.done);if(s){s.done=!s.done;save();renderAll();}}
+});
+
+$('calcBtn').addEventListener('click',async()=>{
+  if(!S.home){say('Entre d’abord l’adresse de ta maison (étape 1).','err');$('homeIn').focus();return;}
+  const todo=S.stops.filter(s=>!s.done);
+  if(!S.stops.length){say('Ajoute au moins un chantier (étape 2).','err');$('stopIn').focus();return;}
+  if(!todo.length){say('Tous les chantiers sont déjà marqués faits.','err');return;}
+  const b=$('calcBtn');b.disabled=true;
+  try{
+    let start={lat:S.home.lat,lon:S.home.lon},gps=false;
+    if(S.startMode==='gps'){
+      say('Je cherche ta position…');
+      try{start=await getPos();gps=true;}
+      catch(e){say('Position GPS indisponible : je pars de la maison.','err');await sleep(1500);}
+    }
+    const pts=[start,...todo,S.home];
+    say('Calcul des trajets par la route…');
+    let M=await osrmTable(pts),mode='route';
+    if(!M){M=crowMatrix(pts);mode='oiseau';}
+    const order=solve(M.dur,todo.length);
+    const seq=[0,...order,todo.length+1],legs=[];
+    for(let i=0;i<seq.length-1;i++)legs.push({dur:M.dur[seq[i]][seq[i+1]],dist:M.dist[seq[i]][seq[i+1]]});
+    S.result={items:order.map(k=>{const s=todo[k-1];return {id:s.id,label:s.label,note:s.note,lat:s.lat,lon:s.lon};}),
+      legs,mode,startGps:gps,end:{lat:S.home.lat,lon:S.home.lon},sig:sig(),at:Date.now()};
+    save();renderAll();
+    say(mode==='route'?'Tournée calculée.':'Ordre estimé à vol d’oiseau (service de trajets injoignable).',mode==='route'?'ok':'err');
+    $('result').scrollIntoView({behavior:'smooth',block:'start'});
+  }finally{b.disabled=false;}
+});
+
+$('resetBtn').addEventListener('click',()=>{
+  if(!S.stops.length&&!S.result)return;
+  if(!confirm('Vider tous les chantiers et la tournée ? Ta maison reste enregistrée.'))return;
+  S.stops=[];S.result=null;save();renderAll();say('Liste vidée. Bonne journée !','ok');
+});
+
+renderAll();
+}
+</script>
+</body>
+</html>
