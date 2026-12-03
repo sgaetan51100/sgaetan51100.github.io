@@ -881,17 +881,21 @@ $('pickRestore').addEventListener('change',async e=>{
     const len=parseInt(pre.slice(8),10);
     const head=JSON.parse(await file.slice(20,20+len).text());
     if(head.app!=='tournee')throw new Error('format');
-    if(!confirm(`Ajouter le contenu de la sauvegarde du ${new Date(head.created).toLocaleDateString('fr-FR')} ? Rien de ce qu’il y a déjà dans l’appli ne sera effacé.`))return;
-    try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist();}catch(err){}
     const base=20+len,B=normalize(head.state);
-    /* Fusion : on ajoute seulement ce qui manque, sans rien effacer */
-    const known=new Set([...S.history.map(d=>d.id),S.day.id]);
-    const curEmpty=!S.day.stops.length;
-    let nDays=0;
-    for(const d of B.history)if(!known.has(d.id)){S.history.push(d);known.add(d.id);nDays++;}
-    if(B.day.stops.length&&!known.has(B.day.id)){
-      if(curEmpty){S.day=B.day;}
-      else{S.history.push({id:B.day.id,date:B.day.date,stops:B.day.stops,startName:B.day.result?B.day.result.startName:null,endName:B.day.result?B.day.result.endName:null,totDur:null,totDist:null});nDays++;}
+    /* Toutes les journées du fichier (historique + journée en cours au moment de la sauvegarde) */
+    const src=[...B.history,...(B.day.stops.length?[{id:B.day.id,date:B.day.date,stops:B.day.stops,
+      startName:B.day.result?B.day.result.startName:null,endName:B.day.result?B.day.result.endName:null,totDur:null,totDist:null,_cur:true}]:[])];
+    const dayTxt=d=>`• ${fDate(d.date)} : ${pl(d.stops.length,'chantier')}${d.stops.length?' ('+d.stops.slice(0,3).map(s=>town(s.label)).join(', ')+(d.stops.length>3?'…':'')+')':''}`;
+    const when=new Date(head.created);
+    if(!confirm(`Sauvegarde du ${when.toLocaleDateString('fr-FR')} à ${fT(head.created)}.\n\nElle contient ${src.length?pl(src.length,'journée')+' :\n'+src.map(dayTxt).join('\n'):'aucune journée avec des chantiers'}${head.files.length?'\n'+pl(head.files.length,'fichier')+' (photos, vidéos, documents)':''}.\n\nAjouter ce qui manque dans l’appli ? Rien ne sera effacé.`))return;
+    try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist();}catch(err){}
+    /* Fusion chantier par chantier : on ajoute seulement ce qui manque, sans rien effacer */
+    let newDays=0,addStops=0,toToday=false;
+    for(const d of src){
+      const tgt=S.day.id===d.id?S.day:S.history.find(h=>h.id===d.id);
+      if(tgt){for(const s of d.stops)if(!tgt.stops.some(x=>x.id===s.id)){tgt.stops.push(s);addStops++;}continue;}
+      if(d._cur&&d.date===today()&&!S.day.stops.length){S.day=Object.assign(newDay(),B.day);toToday=true;continue;}
+      const h=Object.assign({},d);delete h._cur;S.history.push(h);newDays++;
     }
     S.history.sort((a,b)=>b.date.localeCompare(a.date));
     const hadPlaces=S.places.length>0;
@@ -908,8 +912,13 @@ $('pickRestore').addEventListener('change',async e=>{
       if(m.tsize)rec.thumb=file.slice(base+m.toff,base+m.toff+m.tsize,'image/jpeg');
       await idbPut(rec);
     }
-    await loadFiles();tab='hist';renderAll();
-    toast(nDays||todo.length?`Sauvegarde ajoutée : ${pl(nDays,'journée')}, ${pl(todo.length,'fichier')}.`:'Tout ce qu’il y a dans cette sauvegarde est déjà dans l’appli.','ok',6000);
+    await loadFiles();tab=toToday&&!newDays?'today':'hist';renderAll();
+    const parts=[];
+    if(newDays)parts.push(`${pl(newDays,'journée')} ajoutée${newDays>1?'s':''} à l’historique`);
+    if(addStops)parts.push(`${pl(addStops,'chantier')} ajouté${addStops>1?'s':''} à des journées déjà là`);
+    if(toToday)parts.push('la journée d’aujourd’hui remise dans l’onglet Aujourd’hui');
+    if(todo.length)parts.push(pl(todo.length,'fichier'));
+    toast(parts.length?`Sauvegarde ajoutée : ${parts.join(', ')}.`:'Tout ce qu’il y a dans cette sauvegarde est déjà dans l’appli.','ok',8000);
   }catch(err){
     toast(err&&err.name==='QuotaExceededError'?'Plus assez de place dans le téléphone pour tout restaurer.':'Ce fichier n’est pas une sauvegarde de Tournée.','err',6000);
   }
