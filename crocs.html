@@ -46,8 +46,11 @@ label{display:block;font-weight:700;margin:0 0 6px}
 .tps{font:700 24px/1 "Alegreya Sans",sans-serif;font-variant-numeric:tabular-nums}
 .jauge{height:4px;background:var(--trait);overflow:hidden}.jauge i{display:block;height:100%;background:var(--lueur);transform-origin:left;transition:transform .2s linear}.jour .jauge i{background:#7a2440}
 .code span{color:var(--doux)}.code strong{display:block;font:600 64px/1 "Grenze Gotisch",serif;letter-spacing:.12em;margin:2px -.12em 4px 0;color:var(--lueur)}
-.gens li{display:flex;align-items:center;gap:12px;min-height:54px;border-bottom:1px solid var(--trait)}.gens li>span:nth-child(2){flex:1;font-weight:700;font-size:19px}.gens i,.perso i{font-style:normal;font-weight:400;font-size:15px;color:var(--doux);margin-left:4px}.gens .off{opacity:.5}
-.fen{display:grid;place-items:center;width:38px;height:44px;border-radius:19px 19px 5px 5px;background:var(--c);color:var(--encre);font:600 26px/1 "Grenze Gotisch",serif;border:3px solid var(--encre);flex:0 0 auto;position:relative;transition:box-shadow .15s,filter .3s}
+.gens li{display:flex;align-items:center;gap:12px;min-height:54px;border-bottom:1px solid var(--trait)}.gens li>span:nth-child(2){flex:1;font-weight:700;font-size:19px}.gens i,.perso i{font-style:normal;font-weight:400;font-size:15px;color:var(--doux);margin-left:4px}.gens li>.fen{margin:0 3px}.gens .off{opacity:.5}
+.fen{display:grid;place-items:center;width:38px;height:44px;border-radius:19px 19px 5px 5px;background:var(--c);color:var(--encre);font:600 26px/1 "Grenze Gotisch",serif;border:3px solid var(--encre);flex:0 0 auto;position:relative;transition:box-shadow .15s,filter .3s} 
+.fen canvas{position:absolute;inset:0;width:100%;height:100%;border-radius:inherit;opacity:0}.fen canvas.ok{opacity:1}.fen::before,.fen::after{z-index:1}.fen.moyen{width:66px;height:77px;border-radius:33px 33px 8px 8px;font-size:44px}.fen.gros{width:102px;height:119px;border-radius:51px 51px 12px 12px;font-size:70px}.grosf{display:grid;place-items:center;margin-bottom:10px}
+.quisuis{display:flex;gap:14px;align-items:flex-end}.quisuis>div{flex:1;min-width:0}#mafen{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:15px;font-weight:700;text-decoration:underline;text-underline-offset:3px}.pic{min-width:44px;min-height:50px;display:grid;place-items:center}
+#cadre{display:block;width:min(228px,60vw);aspect-ratio:6/7;margin:10px auto 14px;border-radius:min(114px,30vw) min(114px,30vw) 26px 26px;border:5px solid var(--lune);touch-action:none;cursor:grab;background:#171530}#zoom{min-height:44px;padding:0;background:none;accent-color:var(--lueur)}.fic{display:grid;place-items:center;position:relative;cursor:pointer;margin:0}.fic input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer}.fic:focus-within{outline:3px solid var(--lueur);outline-offset:2px}.dessins{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;justify-items:center;margin-top:10px}.dessins .on .fen{box-shadow:0 0 0 4px var(--lueur)}
 .parle .fen{box-shadow:0 0 0 4px #7fd1ae,0 0 22px 4px #7fd1ae}
 .seg{display:flex;background:rgba(0,0,0,.22);border-radius:14px;padding:4px;margin-top:8px}.jour .seg{background:rgba(29,26,56,.1)}.seg button{flex:1;min-height:44px;border-radius:11px;font-weight:700;padding:4px 6px;line-height:1.1;font-size:17px}.seg .on{background:var(--lune);color:var(--encre)}.jour .seg .on{background:#1d1a38;color:#fff}
 .mic.ok{color:#9fe3c4;margin-top:10px;font-weight:700}.bloc>.bt{width:100%;margin-top:12px}
@@ -63,11 +66,11 @@ label{display:block;font-weight:700;margin:0 0 6px}
 .rond .milieu{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:46%;text-align:center}.rond .milieu h2{font-size:33px;line-height:.95}
 .rond .jeton{position:absolute;transform:translate(-50%,-50%)}
 .jeton{width:78px;display:flex;flex-direction:column;align-items:center;position:relative;transition:opacity .25s}.grille .jeton{width:auto}.serre .jeton{width:66px}
-.jeton .n{font-weight:700;font-size:16px;line-height:1.1;margin-top:3px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.jeton small{font-size:12.5px;line-height:1;color:var(--doux);max-width:86px}
-.jeton .fen{width:46px;height:54px;border-radius:23px 23px 6px 6px;font-size:32px}.serre .jeton .fen{width:40px;height:47px;font-size:27px}
+.jeton .n{font-weight:700;font-size:16px;line-height:1.1;margin-top:3px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.jeton small{font-size:12.5px;line-height:1;color:var(--doux);white-space:nowrap}
+.jeton .fen{width:54px;height:63px;border-radius:27px 27px 7px 7px;font-size:37px}.serre .jeton .fen{width:46px;height:54px;font-size:31px}.place.rond.serre{height:clamp(352px,51dvh,470px)}
 .nuit .jeton .fen{filter:saturate(.55) brightness(.55)}.nuit .jeton.peut .fen,.nuit .jeton.sel .fen,.nuit .parle .fen{filter:none}
 .jeton.fade{opacity:.55}.jeton.moi .n{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
-.jeton.mort{opacity:.6}.jeton.mort .fen{background:#3a3652;color:#8d87a6;filter:none}.jeton.mort .fen::after{content:"";position:absolute;inset:0;background:linear-gradient(28deg,transparent 45%,#7a4a2a 45% 57%,transparent 57%),linear-gradient(-28deg,transparent 45%,#8f5a36 45% 57%,transparent 57%);border-radius:inherit}
+.jeton.mort{opacity:.6}.jeton.mort .fen{background:#3a3652;color:#8d87a6;filter:none}.jeton.mort .fen canvas{filter:grayscale(1) brightness(.75)}.jeton.mort .fen::after{content:"";position:absolute;inset:0;background:linear-gradient(28deg,transparent 45%,#7a4a2a 45% 57%,transparent 57%),linear-gradient(-28deg,transparent 45%,#8f5a36 45% 57%,transparent 57%);border-radius:inherit}
 .jour .jeton.mort .fen{background:#8f97a6}.jeton.off .fen{border-style:dashed}
 .jeton.peut .fen{box-shadow:0 0 0 3px var(--lune)}.jour .jeton.peut .fen{box-shadow:0 0 0 3px #1d1a38}.jeton.sel .fen,.jeton.cond .fen{box-shadow:0 0 0 5px var(--loup)!important;transform:scale(1.08)}
 .jeton.loup .n{color:#ff8b9c}.jour .jeton.loup .n{color:#a01f3a}
@@ -86,7 +89,7 @@ label{display:block;font-weight:700;margin:0 0 6px}
 .perso{display:flex;gap:14px;padding:14px 0;border-top:1px solid var(--trait)}.perso .portrait{width:76px;flex:0 0 auto;align-self:flex-start}.perso h3{margin:0;font:600 25px/1 "Grenze Gotisch",serif}.perso span{font-size:15px;font-weight:700}.perso p{font-size:17px;line-height:1.3}
 .gestes{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0}.gestes button{font-size:34px;min-height:64px;border-radius:16px;background:var(--bt)}
 .qr{background:#fff;border-radius:18px;padding:8px;max-width:300px;margin:8px auto 14px}.qr svg{display:block;width:100%;height:auto}
-.ep p{margin-top:4px}.bilan li{display:flex;gap:12px;align-items:center;padding:8px 0;border-top:1px solid var(--trait)}.bilan .portrait{width:46px}.bilan div{flex:1}.bilan b{display:block;font-size:19px;line-height:1.1}.bilan em{font-style:normal;color:var(--doux);font-size:16px}.bilan .g em{color:var(--lueur);font-weight:800}.cr{color:var(--loup);font-style:normal}
+.ep p{margin-top:4px}.bilan li{display:flex;gap:12px;align-items:center;padding:8px 0;border-top:1px solid var(--trait)}.bilan .portrait{width:42px}.bilan .fen{margin-right:-4px}.bilan div{flex:1}.bilan b{display:block;font-size:19px;line-height:1.1}.bilan em{font-style:normal;color:var(--doux);font-size:16px}.bilan .g em{color:var(--lueur);font-weight:800}.cr{color:var(--loup);font-style:normal}
 .e-fin h1{font-size:66px;line-height:.85}.titre .toi{font-weight:800;color:var(--lueur);margin-top:8px}
 #alerte p{position:fixed;left:50%;top:calc(66px + env(safe-area-inset-top));transform:translateX(-50%);width:min(92vw,520px);background:#a32c44;color:#fff;padding:10px 16px;border-radius:14px;z-index:15;text-align:center;font-weight:700}
 #bulle{position:fixed;left:50%;bottom:110px;transform:translate(-50%,20px);background:var(--papier);color:var(--encre);font-weight:700;padding:10px 18px;border-radius:20px;opacity:0;pointer-events:none;transition:.2s;z-index:30;max-width:88vw;text-align:center}#bulle.on{opacity:1;transform:translate(-50%,0)}
@@ -2449,6 +2452,8 @@ function deckConseil(n) {
   if (v - p) d.villageois = v - p;
   return d;
 }
+const DESSINS = ['chat', 'renard', 'hibou', 'citrouille', 'lapin', 'grenouille', 'fantome', 'panda', 'lion', 'poussin', 'robot', 'champignon'];
+const empreinte = t => { let a = 5381, b = 52711; for (let i = 0; i < t.length; i++) { const c = t.charCodeAt(i); a = (a * 33 ^ c) >>> 0; b = (b * 31 + c) >>> 0; } return 'i' + a.toString(36) + b.toString(36); };
 const liste = a => a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' et ' + a[a.length - 1];
 const deckTotal = d => Object.values(d).reduce((a, b) => a + b, 0);
 const deckLoups = d => (d.loup || 0) + (d.mere || 0);
@@ -2498,6 +2503,14 @@ class Game {
     p = { id, name: this.libre(name, id), online: true, bot: !!bot, alive: true, notes: [] };
     s.players.push(p); this.autoDeck(); return p;
   }
+  image(id, d) { // petit dessin (« d:chat ») ou photo réduite
+    const s = this.s, p = this.P(id); s.imgs = s.imgs || {}; if (!p) return;
+    if (!d) p.av = null;
+    else if (typeof d !== 'string') return;
+    else if (d.startsWith('d:')) { if (DESSINS.includes(d.slice(2))) p.av = d; }
+    else if (d.length < 45000 && /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(d)) { const h = empreinte(d); if (p.avNon === h) return; s.imgs[h] = d; p.av = h; }
+    for (const h in s.imgs) if (!s.players.some(q => q.av === h)) delete s.imgs[h];
+  }
   renomme(a, b) { // un joueur revient avec un nouvel identifiant
     this.s = JSON.parse(JSON.stringify(this.s).split('"' + a + '"').join('"' + b + '"'));
   }
@@ -2530,8 +2543,9 @@ class Game {
         break;
       }
       case 'monte': { const i = s.players.findIndex(p => p.id === a.id); if (s.phase === 'salon' && i > 0) [s.players[i - 1], s.players[i]] = [s.players[i], s.players[i - 1]]; break; }
+      case 'sansimage': { const p = this.P(a.id); if (p && p.av) { p.avNon = p.av; this.image(a.id, null); } break; }
       case 'melange': if (s.phase === 'salon') s.players = this.shuffle(s.players); break;
-      case 'robot': if (s.phase === 'salon') { const noms = ['Gaspard', 'Lison', 'Anatole', 'Rosalie', 'Firmin', 'Odette', 'Marcel', 'Suzon', 'Basile', 'Colette', 'Gustave', 'Mireille'].filter(n => !s.players.some(p => p.name === n)); this.join('bot' + Math.floor(this.rnd() * 1e9), noms[0] || 'Robot', true); } break;
+      case 'robot': if (s.phase === 'salon') { const noms = ['Gaspard', 'Lison', 'Anatole', 'Rosalie', 'Firmin', 'Odette', 'Marcel', 'Suzon', 'Basile', 'Colette', 'Gustave', 'Mireille'].filter(n => !s.players.some(p => p.name === n)); const b = this.join('bot' + Math.floor(this.rnd() * 1e9), noms[0] || 'Robot', true), l = DESSINS.filter(x => !s.players.some(p => p.av === 'd:' + x)); if (b) b.av = 'd:' + this.pickOne(l.length ? l : DESSINS); } break;
       case 'start': if (s.phase === 'salon' && !this.probleme()) this.start(); break;
       case 'rejouer': if (s.phase === 'fin') { s.phase = 'salon'; s.step = null; s.players = s.players.filter(p => !p.exclu); s.players.forEach(p => { p.alive = true; p.role = null; p.notes = []; }); s.says = []; s.lovers = null; this.autoDeck(); } break;
       case 'stop': if (s.phase !== 'salon') { s.phase = 'fin'; s.fin = { camp: 'stop', titre: 'Partie arrêtée', gagnants: [] }; s.step = null; s.pause = null; } break;
@@ -2553,7 +2567,7 @@ class Game {
       for (const r of this.shuffle(dispo)) if (s.centre.length < 3 && !s.centre.includes(r)) s.centre.push(r);
       s.centre = s.centre.map(r => ({ r, on: true }));
     }
-    Object.assign(s, { night: 0, day: 0, lovers: null, shots: [], log: [], says: [], voters: null, second: false, vote: null, tally: null, fin: null, pause: null, nd: null, phase: 'carte' });
+    Object.assign(s, { night: 0, day: 0, lovers: null, shots: [], log: [], says: [], voters: null, demain: null, nuitDuel: false, second: false, vote: null, tally: null, fin: null, pause: null, nd: null, phase: 'carte' });
     this.go('carte', 60000); this.say('Les cartes sont distribuées. Regardez la vôtre en secret.');
   }
   go(key, ms, extra) {
@@ -2567,7 +2581,7 @@ class Game {
   }
   /* --- nuit --- */
   nuit() {
-    const s = this.s; s.phase = 'nuit'; s.night++; s.ni = -1; s.voters = null; s.tally = null; s.dort = null; s.vote = null; s.joue = null;
+    const s = this.s; s.phase = 'nuit'; s.night++; s.ni = -1; s.voters = s.demain || null; s.demain = null; s.nuitDuel = this.duel(); s.tally = null; s.dort = null; s.vote = null; s.joue = null;
     s.nd = { victime: null, sauve: false, poison: null, singe: null, colosse: null };
     s.players.forEach(p => { p.borrow = null; p.emote = null; });
     this.say('La nuit tombe. Tout le village s\'endort.', 'hurle');
@@ -2626,7 +2640,7 @@ class Game {
       case 'vote': return this.compte();
       case 'sentence': return this.verdict();
       case 'tir': { const c = this.P(st.pid), v = this.P(st.sel); s.shots = s.shots.filter(x => x !== st.pid); if (!v) return this.info('Le Chasseur', [`${c.name} n'a pas tiré.`], 'regle', 3500); const L = [`${c.name} épaule son fusil.`]; this.tue(v, 'chasseur', L); return this.info('Le Chasseur', L, 'regle', 0, 'tir'); }
-      case 'bouc': { const c = this.P(st.pid), ids = st.sel && st.sel.length ? st.sel : null; s.voters = ids; return this.info('Le Bouc Émissaire', [ids ? `Demain, seuls voteront : ${liste(ids.map(i => this.P(i).name))}.` : `${c.name} laisse tout le monde voter demain.`], 'regle'); }
+      case 'bouc': { const c = this.P(st.pid), ids = st.sel && st.sel.length ? st.sel : null; s.demain = ids; return this.info('Le Bouc Émissaire', [ids ? `Demain, seuls voteront : ${liste(ids.map(i => this.P(i).name))}.` : `${c.name} laisse tout le monde voter demain.`], 'regle'); }
     }
   }
   /* --- morts --- */
@@ -2664,7 +2678,11 @@ class Game {
     if (k === 'regle') {
       if (s.shots.length) { const c = this.P(s.shots[0]); this.say(`${c.name} est Chasseur. Il a droit à un dernier tir.`); return this.go('tir', 25000, { pid: c.id, sel: null }); }
       const f = this.victoire(); if (f) return this.termine(f);
-      if (s.apres === 'debat') { s.apres = null; return this.debat(); }
+      if (s.apres === 'debat') {
+        const [a, b] = this.vivants(); s.apres = null;
+        if (this.duel()) { s.apres = 'debat'; const l = this.loup(a) ? a : b, dec = this.voteDecisif(l === a ? b : a, l); s.apres = null; if (!dec) return this.info('Un contre un', [`Il ne reste que ${a.name} et ${b.name}. Le vote ne sert plus à rien : la nuit va trancher.`], 'nuit'); }
+        return this.debat();
+      }
       if (s.apres === 'boucChoix') { s.apres = 'fin'; const b = this.P(s.boucId); this.say(`${b.name}, le Bouc Émissaire, choisit qui votera demain.`); return this.go('bouc', 35000, { pid: b.id, sel: [] }); }
       if (s.second) { s.second = false; this.say('Le Juge Bègue réclame un deuxième vote, tout de suite et sans débat.', 'cloche'); return this.lanceVote(null, true); }
       return this.nuit();
@@ -2686,7 +2704,19 @@ class Game {
     if (mixte && V.length === 2 && V.every(p => s.lovers.includes(p.id))) return { camp: 'amoureux', titre: 'Les amoureux gagnent', sous: 'Ils restent seuls au monde.' };
     if (!L.length) return { camp: 'village', titre: 'Le village gagne', sous: 'Tous les loups sont éliminés.' };
     if (!G.length) return { camp: 'loups', titre: 'Les loups gagnent', sous: 'Il ne reste plus un seul villageois.' };
+    if (this.duel()) { // un loup contre un villageois : le vote serait toujours à égalité
+      const g = G[0], l = L[0]; if (this.voteDecisif(g, l)) return null;
+      if (!this.peutRenverser(g)) return { camp: 'loups', titre: 'Les loups gagnent', sous: `Un contre un : ${g.name} ne peut plus battre ${l.name}.` };
+      if (s.nuitDuel && s.apres === 'debat' && !s.nd.victime) return { camp: 'personne', titre: 'Match nul', sous: `${l.name} n'a pas osé attaquer ${g.name}. Personne ne gagne.` };
+    }
     return null;
+  }
+  duel() { const V = this.vivants(); return V.length === 2 && this.loup(V[0]) !== this.loup(V[1]); }
+  voteDecisif(g, l) { const s = this.s; if (s.demain) return s.demain.includes(g.id) && !s.demain.includes(l.id); return s.apres === 'debat' && this.peutVoter(g) && !this.peutVoter(l); }
+  peutRenverser(p) {
+    if (!p.power) return false;
+    if ((this.has(p, 'sorciere') && p.pot.poison) || this.has(p, 'chasseur') || this.has(p, 'colosse')) return true;
+    return p.role === 'comedien' && this.s.centre.some(c => c.on && ['sorciere', 'chasseur', 'colosse'].includes(c.r));
   }
   termine(f) {
     const s = this.s, mixte = s.lovers && this.loup(this.P(s.lovers[0])) !== this.loup(this.P(s.lovers[1]));
@@ -2895,7 +2925,7 @@ class Game {
       cartes: !salon && (s.cfg.montrerCartes || fin) ? s.deck : null, centre: !salon && s.centre && s.centre.length ? s.centre : null,
       me: salon ? { name: me.name } : { name: me.name, role: me.role, power: me.power, alive: me.alive, borrow: me.borrow, puppet: me.puppet, notes: me.notes, amour: st && st.key === 'amoureux' && s.lovers.includes(id) ? this.amant(me).id : null, meute: meute ? s.players.filter(q => q !== me && !q.pris && this.loup(q)).map(q => q.name + (q.alive ? '' : ' (éliminé)')) : null, alerte: me.alerte === s.night && s.night > 0 },
       players: s.players.map(p => {
-        const o = { id: p.id, name: p.name, alive: p.alive, online: p.online, bot: p.bot, peer: p.peer }; if (salon) return o;
+        const o = { id: p.id, name: p.name, alive: p.alive, online: p.online, bot: p.bot, peer: p.peer, av: p.av || null }; if (salon) return o;
         if (p.shown || fin || mortVoit || (meute && st && st.key === 'loups' && this.loup(p) && p.alive && p.id !== id)) o.role = p.role;
         if (fin) { o.role0 = p.role0; o.amour = !!(s.lovers && s.lovers.includes(p.id)); o.gagne = s.fin.gagnants.includes(p.id); }
         if (p.pris && !fin && !mortVoit) { delete o.role; o.pris = true; }
@@ -2943,6 +2973,76 @@ const PORTRAITS = (() => {
   };
   let n = 0;
   return r => { const d = D[r] || D.villageois, k = 'pc' + (n++); return `<svg class="portrait" viewBox="0 0 120 140" role="img" aria-label="${ROLES[r] ? ROLES[r].n : ''}"><clipPath id="${k}"><path d="M4 140V60a56 56 0 0 1 112 0v80z"/></clipPath><g clip-path="url(#${k})"><path d="M0 0h120v140H0z" fill="${d[0]}"/><path d="M0 0h120v70H0z" fill="#fff" opacity=".08"/>${d[1]}</g><path d="M4 140V60a56 56 0 0 1 112 0v80z" fill="none" stroke="#1d1a38" stroke-width="5"/></svg>`; };
+})();
+
+/* ===== Images des joueurs : photo recadrée ou petit dessin ===== */
+const Dessin = (() => {
+  const I = '#1d1a38', o = (x, y, r = 5, c = I) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>`, yx = (y, d, r) => o(60 - d, y, r) + o(60 + d, y, r);
+  const tr = (d, w = 3.5, c = I) => `<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
+  const D = {
+    chat: ['#4b6cb7', `<path d="M20 24l34 26H26zM100 24L66 50h28z" fill="#2f2b3f"/><path d="M29 34l14 12-11 2zM91 34L77 46l11 2z" fill="#f08c9c"/><ellipse cx="60" cy="82" rx="43" ry="39" fill="#2f2b3f"/><ellipse cx="42" cy="76" rx="11" ry="12" fill="#c4e06b"/><ellipse cx="78" cy="76" rx="11" ry="12" fill="#c4e06b"/><ellipse cx="42" cy="76" rx="3.6" ry="10" fill="${I}"/><ellipse cx="78" cy="76" rx="3.6" ry="10" fill="${I}"/><path d="M54 92h12l-6 7z" fill="#f08c9c"/>${tr('M60 99q-6 8-13 3M60 99q6 8 13 3', 3, '#8d87a6')}${tr('M20 88l-14-4M20 97l-14 4M100 88l14-4M100 97l14 4', 2.5, '#cbc3e6')}`],
+    renard: ['#2f8f83', `<path d="M14 22l36 24-26 24zM106 22L70 46l26 24z" fill="#e8743b"/><path d="M22 34l18 13-13 12zM98 34L80 47l13 12z" fill="#5b2f22"/><path d="M60 40q46 0 46 38-14 38-46 48-32-10-46-48 0-38 46-38z" fill="#e8743b"/><path d="M14 80q30-4 46 24 16-28 46-24-12 36-46 46-34-10-46-46z" fill="#fff6dd"/>${yx(76, 19, 5.5)}<ellipse cx="60" cy="110" rx="8" ry="6" fill="${I}"/>`],
+    hibou: ['#5b3a8e', `<path d="M24 34q12 10 36 10t36-10l-4 34H28z" fill="#8a5a3f"/><ellipse cx="60" cy="86" rx="40" ry="46" fill="#a56a3c"/><path d="M36 118q24-24 48 0v22H36z" fill="#e2b48c"/>${tr('M46 124q4 5 8 0M66 124q4 5 8 0M56 134q4 5 8 0', 3, '#a56a3c')}${o(42, 72, 20, '#fff6dd')}${o(78, 72, 20, '#fff6dd')}${o(42, 72, 10, '#ffc857')}${o(78, 72, 10, '#ffc857')}${o(42, 72, 5)}${o(78, 72, 5)}<path d="M52 84h16l-8 16z" fill="#e8743b"/>`],
+    citrouille: ['#2a2456', `<path d="M56 18q14 2 10 26H54q6-14-6-20z" fill="#4f8a4b"/><ellipse cx="28" cy="84" rx="24" ry="36" fill="#d9631f"/><ellipse cx="92" cy="84" rx="24" ry="36" fill="#d9631f"/><ellipse cx="42" cy="84" rx="26" ry="41" fill="#ec7a2c"/><ellipse cx="78" cy="84" rx="26" ry="41" fill="#ec7a2c"/><ellipse cx="60" cy="84" rx="21" ry="43" fill="#f7913f"/><path d="M28 76l12-16 12 16zM68 76l12-16 12 16zM55 90l5-9 5 9z" fill="#ffe08a"/><path d="M26 94l12 6 8-5 8 7 6-6 6 6 8-7 8 5 12-6q-8 26-34 26T26 94z" fill="#ffe08a"/>`],
+    lapin: ['#d9637c', `<ellipse cx="42" cy="36" rx="12" ry="33" fill="#fff6dd" transform="rotate(-8 42 36)"/><ellipse cx="80" cy="36" rx="12" ry="33" fill="#fff6dd" transform="rotate(10 80 36)"/><ellipse cx="42" cy="38" rx="5" ry="23" fill="#f4a9b6" transform="rotate(-8 42 38)"/><ellipse cx="80" cy="38" rx="5" ry="23" fill="#f4a9b6" transform="rotate(10 80 38)"/><ellipse cx="60" cy="92" rx="39" ry="36" fill="#fff6dd"/>${yx(86, 17, 5.5)}${o(32, 100, 7, '#f7c2cb')}${o(88, 100, 7, '#f7c2cb')}<ellipse cx="60" cy="98" rx="6" ry="4.5" fill="#d9637c"/>${tr('M60 102v4M50 107q5 4 10-1 5 5 10 1', 3)}<path d="M55 110h10v9H55z" fill="#fff" stroke="#cbc3e6" stroke-width="1.5"/>`],
+    grenouille: ['#7a6a35', `${o(34, 52, 19, '#5fae5b')}${o(86, 52, 19, '#5fae5b')}<ellipse cx="60" cy="90" rx="48" ry="38" fill="#5fae5b"/>${o(34, 51, 12, '#fff')}${o(86, 51, 12, '#fff')}${o(36, 53, 6)}${o(84, 53, 6)}${tr('M24 90q36 32 72 0', 4.5)}${o(54, 82, 2.4)}${o(66, 82, 2.4)}${o(22, 100, 7, '#8fd07f')}${o(98, 100, 7, '#8fd07f')}`],
+    fantome: ['#3b1d52', `<path d="M20 140V74q0-48 40-48t40 48v66l-13-12-13 12-14-12-14 12-13-12z" fill="#f4f1fb"/><ellipse cx="45" cy="74" rx="7" ry="10" fill="${I}"/><ellipse cx="75" cy="74" rx="7" ry="10" fill="${I}"/><ellipse cx="60" cy="99" rx="8" ry="11" fill="${I}"/>${o(33, 92, 6, '#d9cdf2')}${o(87, 92, 6, '#d9cdf2')}`],
+    panda: ['#7fd1ae', `${o(26, 44, 16)}${o(94, 44, 16)}<ellipse cx="60" cy="82" rx="45" ry="42" fill="#fff"/><ellipse cx="40" cy="80" rx="12" ry="15" fill="${I}" transform="rotate(24 40 80)"/><ellipse cx="80" cy="80" rx="12" ry="15" fill="${I}" transform="rotate(-24 80 80)"/>${o(42, 78, 4.5, '#fff')}${o(78, 78, 4.5, '#fff')}<ellipse cx="60" cy="96" rx="7.5" ry="5" fill="${I}"/>${tr('M52 106q8 6 16 0')}`],
+    lion: ['#8ab6ff', `<g fill="#b5532c">${Array.from({ length: 12 }, (_, i) => `<circle cx="${(60 + 41 * Math.cos(i * Math.PI / 6)).toFixed(1)}" cy="${(80 + 41 * Math.sin(i * Math.PI / 6)).toFixed(1)}" r="15"/>`).join('')}</g>${o(60, 80, 40, '#f0b64a')}${yx(74, 15, 5)}<ellipse cx="60" cy="96" rx="17" ry="13" fill="#fff0cf"/><path d="M52 86h16l-8 9z" fill="${I}"/>${tr('M60 95v5M50 102q5 4 10-2 5 6 10 2')}`],
+    poussin: ['#5fd0e0', `<path d="M56 26q-8-14 2-16 0 6 4 8 4-8 10-4-4 6-6 12z" fill="#e8a92e"/><ellipse cx="60" cy="86" rx="42" ry="46" fill="#ffd85e"/><path d="M18 84q-14 14 2 30 10-8 8-26zM102 84q14 14-2 30-10-8-8-26z" fill="#f3bd3c"/>${yx(74, 16, 5.5)}<path d="M46 86h28l-14 15z" fill="#e8743b"/>${o(32, 90, 6.5, '#ffb199')}${o(88, 90, 6.5, '#ffb199')}`],
+    robot: ['#c33d57', `<path d="M60 14v18" stroke="#9aa3ad" stroke-width="5"/>${o(60, 14, 8, '#ffc857')}<rect x="20" y="32" width="80" height="70" rx="16" fill="#c9d2dc"/><rect x="8" y="54" width="12" height="26" rx="5" fill="#7f8b98"/><rect x="100" y="54" width="12" height="26" rx="5" fill="#7f8b98"/><rect x="30" y="46" width="60" height="26" rx="13" fill="${I}"/>${yx(59, 14, 7, 0).replace(/#1d1a38/g, '#5fd0e0')}<path d="M38 84h44v9H38z" fill="${I}"/><path d="M49 84v9M60 84v9M71 84v9" stroke="#c9d2dc" stroke-width="3"/><path d="M34 108h52v34H34z" fill="#9aa3ad"/>`],
+    champignon: ['#5d8a54', `<path d="M42 78h36l6 50q-24 14-48 0z" fill="#fff0cf"/><path d="M8 82q0-62 52-62t52 62q-52 18-104 0z" fill="#a04bb0"/>${o(36, 52, 9, '#fff')}${o(66, 38, 8, '#fff')}${o(88, 62, 9, '#fff')}${o(60, 68, 6, '#fff')}${yx(104, 9, 4)}${tr('M54 114q6 5 12 0')}`],
+  };
+  const uri = {}; for (const k in D) uri[k] = 'data:image/svg+xml,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="240" height="280" viewBox="0 0 120 140"><path fill="${D[k][0]}" d="M0 0h120v140H0z"/>${D[k][1]}</svg>`);
+  return uri;
+})();
+const Img = {
+  src: new Map(), LARG: 168, HAUT: 196,
+  apporte(av, data) { // garde l'image décodée pour la dessiner sans clignoter
+    if (this.src.has(av)) return; const im = new Image(); this.src.set(av, im); im.onload = () => { im.pret = true; this.peint(); }; im.src = data;
+  },
+  peint(racine) {
+    (racine || document).querySelectorAll('canvas[data-av]').forEach(c => {
+      if (c.fait) return; const av = c.dataset.av; if (av.startsWith('d:') && !this.src.has(av)) this.apporte(av, Dessin[av.slice(2)]);
+      const im = this.src.get(av); if (!im || !im.pret) return; c.fait = true; c.getContext('2d').drawImage(im, 0, 0, c.width, c.height); c.classList.add('ok');
+    });
+  },
+  /* --- recadrage --- */
+  c: null,
+  async ouvre(f) {
+    if (!f) return; const u = URL.createObjectURL(f), im = new Image();
+    try { await new Promise((ok, non) => { im.onload = ok; im.onerror = non; im.src = u; }); } catch (e) { URL.revokeObjectURL(u); bulle('Je n\'arrive pas à lire cette image. Essaie une photo JPG ou PNG, ou une capture d\'écran.'); return; }
+    const k = Math.min(1, 1100 / Math.max(im.naturalWidth, im.naturalHeight)), cv = document.createElement('canvas'); cv.width = Math.max(1, Math.round(im.naturalWidth * k)); cv.height = Math.max(1, Math.round(im.naturalHeight * k));
+    const g = cv.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, cv.width, cv.height); g.drawImage(im, 0, 0, cv.width, cv.height); URL.revokeObjectURL(u);
+    const min = Math.max(this.LARG / cv.width, this.HAUT / cv.height);
+    this.c = { im: cv, min, z: 1, x: (this.LARG - cv.width * min) / 2, y: (this.HAUT - cv.height * min) * .35, p: new Map() };
+    UI.rendre(); this.dessine();
+  },
+  borne() { const c = this.c, s = c.min * c.z; c.x = Math.min(0, Math.max(this.LARG - c.im.width * s, c.x)); c.y = Math.min(0, Math.max(this.HAUT - c.im.height * s, c.y)); },
+  zoom(z, px, py) { const c = this.c; if (!c) return; z = Math.max(1, Math.min(5, z)); const k = z / c.z; px = px == null ? this.LARG / 2 : px; py = py == null ? this.HAUT / 2 : py; c.x = px - (px - c.x) * k; c.y = py - (py - c.y) * k; c.z = z; this.dessine(); },
+  dessine() {
+    const e = $('#cadre'); if (!e || !this.c) return; this.borne(); const c = this.c, k = e.width / this.LARG, s = c.min * c.z * k, g = e.getContext('2d');
+    g.imageSmoothingQuality = 'high'; g.clearRect(0, 0, e.width, e.height); g.drawImage(c.im, c.x * k, c.y * k, c.im.width * s, c.im.height * s); const r = $('#zoom'); if (r && +r.value !== c.z) r.value = c.z;
+  },
+  valide() {
+    if (!this.c) return; const cv = document.createElement('canvas'); cv.width = this.LARG; cv.height = this.HAUT; this.borne(); const c = this.c, s = c.min * c.z, g = cv.getContext('2d'); g.imageSmoothingQuality = 'high'; g.drawImage(c.im, c.x, c.y, c.im.width * s, c.im.height * s);
+    let q = .8, d; do { d = cv.toDataURL('image/jpeg', q); q -= .12; } while (d.length > 30000 && q > .2); this.c = null; this.choisit(d);
+  },
+  choisit(d) { LS.set('img', d); this.c = null; Net.image(d); UI.feuille = null; UI.rendre(); },
+  mienne() { return LS.get('img', null); },
+  cle(d) { if (!d) return null; if (d.startsWith('d:')) return d; const h = empreinte(d); this.apporte(h, d); return h; },
+};
+document.addEventListener('change', e => { if (e.target.matches && e.target.matches('input[type=file]')) { const f = e.target.files[0]; e.target.value = ''; Img.ouvre(f); } });
+document.addEventListener('input', e => { if (e.target.id === 'zoom') Img.zoom(+e.target.value); if (e.target.id === 'nom') { const n = e.target.value.trim(); LS.set('nom', n); const f = $('#mafen .fen'); if (f) f.firstChild.textContent = n ? [...n][0].toUpperCase() : '?'; } });
+(() => {
+  const pos = e => { const r = $('#cadre').getBoundingClientRect(); return [(e.clientX - r.left) / r.width * Img.LARG, (e.clientY - r.top) / r.height * Img.HAUT]; };
+  document.addEventListener('pointerdown', e => { if (e.target.id !== 'cadre' || !Img.c) return; e.preventDefault(); try { e.target.setPointerCapture(e.pointerId); } catch (x) { } Img.c.p.set(e.pointerId, pos(e)); });
+  document.addEventListener('pointermove', e => {
+    const c = Img.c; if (!c || !c.p.has(e.pointerId) || !$('#cadre')) return; const av = c.p.get(e.pointerId), n = pos(e), au = [...c.p].find(([i]) => i !== e.pointerId); c.p.set(e.pointerId, n);
+    if (!au) { c.x += n[0] - av[0]; c.y += n[1] - av[1]; return Img.dessine(); }
+    const b = au[1], d = (u, v) => Math.hypot(u[0] - v[0], u[1] - v[1]) || 1; c.x += (n[0] - av[0]) / 2; c.y += (n[1] - av[1]) / 2; Img.zoom(c.z * d(n, b) / d(av, b), (n[0] + b[0]) / 2, (n[1] + b[1]) / 2);
+  });
+  ['pointerup', 'pointercancel'].forEach(t => document.addEventListener(t, e => Img.c && Img.c.p.delete(e.pointerId)));
 })();
 
 /* ===== Son : vocal entre téléphones, voix du meneur, bruitages ===== */
@@ -3056,7 +3156,7 @@ const Net = {
     const p = this.peer = new Peer('ndc-' + this.code, this.opts());
     p.on('open', () => {
       this.etat = 'ok'; this.msg = '';
-      if (!this.G) { this.G = new Game(this.code, sauve || null); if (sauve) { this.G.s.players.forEach(x => { if (!x.bot && x.id !== this.pid) x.online = false; }); if (this.G.s.step && !this.G.s.pause) this.G.s.pause = this.G.s.vuA || Date.now(); } this.G.s.hote = this.pid; this.G.join(this.pid, this.nom); setInterval(() => this.tic(), 250); }
+      if (!this.G) { this.G = new Game(this.code, sauve || null); if (sauve) { this.G.s.players.forEach(x => { if (!x.bot && x.id !== this.pid) x.online = false; }); if (this.G.s.step && !this.G.s.pause) this.G.s.pause = this.G.s.vuA || Date.now(); } this.G.s.hote = this.pid; this.G.join(this.pid, this.nom); this.G.image(this.pid, LS.get('img', null)); setInterval(() => this.tic(), 250); }
       const h = this.G.P(this.pid); if (h) h.peer = p.id; history.replaceState(null, '', '#' + this.code); this.change();
     });
     p.on('connection', c => this.accueille(c)); p.on('call', c => Voix.recoit(c));
@@ -3075,10 +3175,11 @@ const Net = {
         if (!p) { c.send({ t: 'non', m: G.s.phase === 'salon' ? 'Le village est complet.' : 'La partie a déjà commencé. Tu entreras à la prochaine.' }); return; }
         if (p.exclu) { c.send({ t: 'exclu' }); return; }
         const v = this.conns.get(p.id); if (v && v !== c) { try { v.send({ t: 'ailleurs' }); setTimeout(() => v.close(), 500); } catch (e) { } }
-        c.pid = p.id; p.peer = c.peer; this.conns.set(p.id, c); this.vu.set(p.id, Date.now()); this.change(); return;
+        c.pid = p.id; p.peer = c.peer; if (m.img) G.image(p.id, m.img); this.conns.set(p.id, c); this.vu.set(p.id, Date.now()); this.change(); return;
       }
       if (!c.pid || this.conns.get(c.pid) !== c) return; this.vu.set(c.pid, Date.now());
       if (m.t === 'act') { G.act(c.pid, m.a); this.change(); }
+      if (m.t === 'img') { G.image(c.pid, m.d); this.change(); }
       if (m.t === 'nom' && G.s.phase === 'salon') { G.join(c.pid, m.nom); this.change(); }
       if (m.t === 'adieu') { if (G.s.phase === 'salon') G.host({ cmd: 'kick', id: c.pid }); else { const p = G.P(c.pid); if (p) p.online = false; } this.conns.delete(c.pid); this.change(); }
     });
@@ -3096,10 +3197,12 @@ const Net = {
   },
   change() {
     const G = this.G; if (!G) return; this.envoi = Date.now(); G.s.vuA = this.envoi;
-    this.conns.forEach((c, id) => { const v = G.view(id); if (!v) { if (c.open) { try { c.send({ t: 'exclu' }); } catch (e) { } } this.conns.delete(id); return; } if (c.open) try { c.send({ t: 'vue', v }); } catch (e) { } });
-    this.recu(G.view(this.pid));
+    this.conns.forEach((c, id) => { const v = G.view(id); if (!v) { if (c.open) { try { c.send({ t: 'exclu' }); } catch (e) { } } this.conns.delete(id); return; } if (c.open) try { this.images(c, v); c.send({ t: 'vue', v }); } catch (e) { } });
+    const im = G.s.imgs || {}; for (const h in im) Img.apporte(h, im[h]); this.recu(G.view(this.pid));
     if (!this.sv) this.sv = setTimeout(() => { this.sv = 0; try { localStorage.ndc_partie = JSON.stringify({ t: Date.now(), nom: this.nom, pid: this.pid, s: G.s }); } catch (e) { } }, 600);
   },
+  images(c, v) { const im = this.G.s.imgs || {}; c.env = c.env || new Set(); v.players.forEach(p => { if (p.av && im[p.av] && !c.env.has(p.av)) { c.env.add(p.av); c.send({ t: 'img', h: p.av, d: im[p.av] }); } }); },
+  image(d) { if (this.G) { this.G.image(this.pid, d); this.change(); } else if (this.vue && this.conn && this.conn.open) this.conn.send({ t: 'img', d }); },
   /* --- joueur --- */
   rejoindre(code, nom) {
     this.pid = this.idJoueur(); this.nom = nom; this.code = code.toUpperCase().replace(/[^A-Z]/g, ''); this.etat = 'connexion'; this.msg = 'On frappe à la porte du village…'; this.voulu = true; UI.rendre(); this.ouvreJoueur();
@@ -3118,10 +3221,11 @@ const Net = {
   appelle() {
     if (!this.voulu || !this.peer || this.peer.destroyed) return; const c = this.conn = this.peer.connect('ndc-' + this.code, { reliable: true }); if (!c) return this.perdu('Connexion difficile, on réessaie…');
     const garde = setTimeout(() => { if (this.conn === c && !c.open) { try { c.close(); } catch (e) { } this.perdu('Le téléphone du créateur ne répond pas. On réessaie…', true); } }, 14000);
-    c.on('open', () => { clearTimeout(garde); this.derniere = Date.now(); c.send({ t: 'salut', pid: this.pid, nom: this.nom }); });
+    c.on('open', () => { clearTimeout(garde); this.derniere = Date.now(); c.send({ t: 'salut', pid: this.pid, nom: this.nom, img: LS.get('img', null) }); });
     c.on('data', m => {
       if (this.conn !== c) return; this.derniere = Date.now();
       if (m.t === 'vue') { this.etat = 'ok'; this.msg = ''; this.recu(m.v); }
+      if (m.t === 'img' && /^data:image\/(jpeg|png|webp);base64,/.test(m.d)) Img.apporte(m.h, m.d);
       if (m.t === 'non') { this.perdu(m.m); }
       if (m.t === 'exclu') { this.stop('Le créateur t\'a retiré de la partie.'); }
       if (m.t === 'ailleurs') { this.stop('Tu as ouvert le jeu ailleurs avec ce téléphone. Cette page est en pause.'); }
@@ -3141,6 +3245,7 @@ const Net = {
 const $ = s => document.querySelector(s), H = t => String(t == null ? '' : t).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const LS = { get(k, d) { try { const v = localStorage['ndc_' + k]; return v ? JSON.parse(v) : d; } catch (e) { return d; } }, set(k, v) { try { localStorage['ndc_' + k] = JSON.stringify(v); } catch (e) { } } };
 const COUL = ['#ffc857', '#ff8a5c', '#7fd1ae', '#8ab6ff', '#f59ac1', '#c4e06b', '#c7a4ff', '#5fd0e0', '#ffb199', '#e6d36a', '#9be089', '#ff9fae', '#a6c0ff', '#ffd9a0'];
+const COURT = { mere: 'Mère Loup', villageois: 'Villageois', ours: 'Montreur', idiot: 'Idiot', servante: 'Servante', bouc: 'Bouc', juge: 'Juge', singe: 'Singe', marionnettiste: 'Marionnett.' };
 const GESTES = ['👍', '👎', '🤔', '😱', '😂', '🤫', '🐺', '❤️'];
 const attr = a => H(JSON.stringify(a));
 const UI = {
@@ -3148,7 +3253,7 @@ const UI = {
   bt(l, a, k, off) { return `<button class="bt ${k || ''}" data-act="${attr(a)}" ${off ? 'disabled' : ''}>${H(l)}</button>`; },
   ui(l, u, k, x) { return `<button class="bt ${k || ''}" data-ui="${u}" ${x || ''}>${l}</button>`; },
   hb(l, a, k, x) { return `<button class="${k || 'bt'}" data-host="${attr(a)}" ${x || ''}>${l}</button>`; },
-  met(sel, h) { if (this.cache[sel] === h) return; const e = $(sel); if (!e) return; const f = document.activeElement, id = f && f.id, st = e.scrollTop; this.cache[sel] = h; e.innerHTML = h; e.scrollTop = st; if (id && e.querySelector('#' + id)) e.querySelector('#' + id).focus(); },
+  met(sel, h) { if (this.cache[sel] === h) return; const e = $(sel); if (!e) return; const f = document.activeElement, id = f && f.id, st = e.scrollTop; this.cache[sel] = h; e.innerHTML = h; Img.peint(e); e.scrollTop = st; if (id && e.querySelector('#' + id)) e.querySelector('#' + id).focus(); },
   rendre() {
     const v = Net.vue, app = $('#app'); let ecran = !v ? 'accueil' : v.phase === 'salon' ? 'salon' : v.phase === 'fin' ? 'fin' : 'jeu';
     document.body.className = (v && v.phase === 'nuit' ? 'nuit' : v && v.phase === 'jour' ? 'jour' : 'crepuscule') + ' e-' + ecran;
@@ -3166,7 +3271,7 @@ const UI = {
       <div class="frise">${['voyante', 'loup', 'sorciere'].map(PORTRAITS).join('')}</div>
       ${co ? `<div class="bloc centre"><p class="attente">${H(Net.msg)}</p>${this.ui('Annuler', 'annuler')}</div>` : `<div class="bloc">
       ${Net.msg ? `<p class="avert">${H(Net.msg)}</p>` : ''}
-      <label for="nom">Ton prénom</label><input id="nom" maxlength="14" autocomplete="off" value="${H(n)}" placeholder="Prénom">
+      <div class="quisuis"><button id="mafen" data-ui="f:image" aria-label="Changer mon image">${this.fen({ name: n, av: Img.cle(Img.mienne()) }, 0, 'moyen')}<span>${Img.mienne() ? 'Changer' : 'Image'}</span></button><div><label for="nom">Ton prénom</label><input id="nom" maxlength="14" autocomplete="off" value="${H(n)}" placeholder="Prénom"></div></div>
       ${rep ? this.ui(`Reprendre la partie ${H(sv.s.code)}`, 'reprendre', 'fort') : ''}
       ${code && !rep ? this.ui(`Entrer dans le village ${H(code)}`, 'rejoindre', 'fort') + this.ui('Autre choix', 'sanscode') : `
       ${this.ui('Créer une partie', 'creer', rep ? '' : 'fort')}
@@ -3189,8 +3294,8 @@ const UI = {
     this.met('#corps', `
       <section class="bloc centre code"><span>Code du village</span><strong>${H(v.code)}</strong><div class="ligne">${this.ui('Envoyer le lien', 'partage', 'fort')}${this.ui('QR code', 'f:qr')}</div></section>
       <section class="bloc"><h2>${n} joueur${n > 1 ? 's' : ''}</h2>
-        <ul class="gens">${v.players.map((p, i) => `<li class="${p.online ? '' : 'off'}" data-pid="${H(p.id)}">${this.fen(p, i)}<span>${H(p.name)}${p.id === v.hote ? ' <i>créateur</i>' : ''}${p.bot ? ' <i>robot</i>' : ''}${p.online ? '' : ' <i>déconnecté</i>'}</span>${h ? `${i ? this.hb('↑', { cmd: 'monte', id: p.id }, 'mini', `aria-label="Monter ${H(p.name)}"`) : ''}${p.id !== v.hote ? this.hb('✕', { cmd: 'kick', id: p.id }, 'mini', `aria-label="Retirer ${H(p.name)}"`) : ''}` : ''}</li>`).join('')}</ul>
-        ${h ? `<div class="ligne">${this.hb('Mélanger les places', { cmd: 'melange' })}${this.hb('Ajouter un robot', { cmd: 'robot' })}</div><p class="aide">L'ordre compte pour le Montreur d'Ours : chacun est voisin de celui du dessus et du dessous. Les robots jouent au hasard, pratique pour essayer.</p>` : ''}</section>
+        <ul class="gens">${v.players.map((p, i) => `<li class="${p.online ? '' : 'off'}" data-pid="${H(p.id)}">${p.id === v.moi ? `<button data-ui="f:image" class="pic" aria-label="Changer mon image">${this.fen(p, i)}</button>` : h && p.av && !p.bot ? this.hb(this.fen(p, i), { cmd: 'sansimage', id: p.id }, 'pic', `aria-label="Retirer l'image de ${H(p.name)}"`) : this.fen(p, i)}<span>${H(p.name)}${p.id === v.hote ? ' <i>créateur</i>' : ''}${p.bot ? ' <i>robot</i>' : ''}${p.online ? '' : ' <i>déconnecté</i>'}</span>${h ? `${i ? this.hb('↑', { cmd: 'monte', id: p.id }, 'mini', `aria-label="Monter ${H(p.name)}"`) : ''}${p.id !== v.hote ? this.hb('✕', { cmd: 'kick', id: p.id }, 'mini', `aria-label="Retirer ${H(p.name)}"`) : ''}` : ''}</li>`).join('')}</ul>
+        <p class="aide">Touche ta fenêtre pour changer ton image.</p>${h ? `<div class="ligne">${this.hb('Mélanger les places', { cmd: 'melange' })}${this.hb('Ajouter un robot', { cmd: 'robot' })}</div><p class="aide">L'ordre compte pour le Montreur d'Ours : chacun est voisin de celui du dessus et du dessous. Les robots jouent au hasard, pratique pour essayer.</p>` : ''}</section>
       <section class="bloc"><h2>Où êtes-vous ?</h2>${seg('mode', [['distance', 'À distance'], ['piece', 'Même pièce']])}
         <p class="aide">${dist ? 'Vous vous parlez dans le jeu. Les micros se coupent tout seuls la nuit, sauf pour les loups.' : 'Pas de micro : vous parlez en vrai. La nuit, les loups choisissent en silence sur leur écran.'}</p>
         ${dist ? this.blocMicro(v) : ''}</section>
@@ -3218,7 +3323,7 @@ const UI = {
     if (e === 'impossible') return `<p class="avert">Ce navigateur ne donne pas accès au micro. Ouvre le lien dans Chrome ou Safari.</p>`;
     return this.ui('Activer mon micro', 'micro', 'fort');
   },
-  fen(p, i, x) { return `<span class="fen ${x || ''}" style="--c:${COUL[i % COUL.length]}">${H([...p.name][0].toUpperCase())}</span>`; },
+  fen(p, i, x) { return `<span class="fen ${x || ''}" style="--c:${COUL[Math.max(0, i) % COUL.length]}">${H(p.name ? [...p.name][0].toUpperCase() : '?')}${p.av ? `<canvas data-av="${H(p.av)}" width="168" height="196" aria-hidden="true"></canvas>` : ''}</span>`; },
   /* --- partie --- */
   jeu(v) {
     const st = v.step, me = v.me, A = v.ask, n = v.players.length, sel = new Set(A && A.sel || []), ids = A && A.ids ? new Set(A.ids) : null, idx = v.players.findIndex(p => p.id === v.moi);
@@ -3230,7 +3335,7 @@ const UI = {
     const rond = n <= 12, jeton = (p, i) => {
       const k = (i - idx + n) % n, a = Math.PI / 2 + k / n * 2 * Math.PI, pos = rond ? `left:${(50 + 41 * Math.cos(a)).toFixed(2)}%;top:${(50 + 40 * Math.sin(a)).toFixed(2)}%;` : '';
       const peut = mode ? p.id !== v.moi && p.alive : ids && ids.has(p.id), cl = ['jeton', p.alive ? '' : 'mort', p.online || p.bot ? '' : 'off', peut ? 'peut' : ids || mode ? 'fade' : '', sel.has(p.id) ? 'sel' : '', p.id === v.moi ? 'moi' : '', p.vote ? 'vote' : '', st && (st.cond === p.id || st.qui === p.id) ? 'cond' : '', p.role && ROLES[p.role].camp === 'loups' ? 'loup' : ''].join(' ');
-      const sous = p.pris ? 'carte prise' : p.role && p.id !== v.moi ? ROLES[p.role].n : p.exServante ? 'ex-Servante' : '';
+      const sous = p.pris ? 'carte prise' : p.role && p.id !== v.moi ? COURT[p.role] || ROLES[p.role].n : p.exServante ? 'ex-Servante' : '';
       const em = p.emote ? `<b class="emo">${H(p.emote.e)}${p.emote.id ? ` ${H(nom(p.emote.id))}` : ''}</b>` : '';
       const bul = vis[p.id] ? `<b class="cib">${vis[p.id].length > 2 ? vis[p.id].length + ' loups' : H(vis[p.id].join(', '))}</b>` : tal[p.id] ? `<b class="cib">${tal[p.id].length} voix</b>` : '';
       return `<button class="${cl}" style="${pos}" data-pid="${H(p.id)}" ${mode ? `data-ui="vers:${H(p.id)}"` : `data-act="${attr({ t: 'pick', id: p.id })}"`} ${peut ? '' : 'disabled'} aria-label="${H(p.name)}${p.alive ? '' : ', éliminé'}">${this.fen(p, i)}<span class="n">${H(p.name)}</span>${sous ? `<small>${H(sous)}</small>` : ''}${p.amour || me.amour === p.id ? '<b class="coeur">♥</b>' : ''}${em}${bul}</button>`;
@@ -3247,10 +3352,10 @@ const UI = {
     this.met('#bas', `<nav class="quai">${mic}<button data-ui="f:carte">${IC.carte}<span>Ma carte</span></button>${v.phase !== 'nuit' && me.alive ? `<button data-ui="f:gestes">${IC.main}<span>Gestes</span></button>` : ''}<button data-ui="f:journal">${IC.livre}<span>Journal</span></button></nav>`);
   },
   panneau(v, A, st, nom) {
-    const me = v.me; let o = '';
+    const me = v.me, gros = id => { const i = v.players.findIndex(p => p.id === id); return i < 0 || !v.players[i].av ? '' : `<div class="grosf">${this.fen(v.players[i], i, 'gros')}</div>`; }; let o = '';
     if (st && st.lines) o += `<div class="annonce">${st.lines.map(l => `<p>${H(l)}</p>`).join('')}</div>${v.tally && v.tally.length ? `<ul class="tally">${v.tally.map(x => `<li><b>${H(nom(x.id))}</b> ${x.v.map(i => H(nom(i))).join(', ')}</li>`).join('')}</ul>` : ''}`;
-    if (st && st.key === 'sentence' && !A) o += `<h2>${H(nom(st.cond))} va partir…</h2><p>Sa carte va être retournée.</p>`;
-    if (st && (st.key === 'tir' || st.key === 'bouc') && !A) o += `<h2>${H(nom(st.qui))}</h2><p>${st.key === 'tir' ? 'épaule son fusil et cherche une cible…' : 'choisit qui aura le droit de voter demain…'}</p>`;
+    if (st && st.key === 'sentence' && !A) o += `${gros(st.cond)}<h2>${H(nom(st.cond))} va partir…</h2><p>Sa carte va être retournée.</p>`;
+    if (st && (st.key === 'tir' || st.key === 'bouc') && !A) o += `${gros(st.qui)}<h2>${H(nom(st.qui))}</h2><p>${st.key === 'tir' ? 'épaule son fusil et cherche une cible…' : 'choisit qui aura le droit de voter demain…'}</p>`;
     if (A) {
       o += `<h2>${H(A.titre)}</h2>${A.txt ? `<p>${H(A.txt)}</p>` : ''}`;
       if (A.carte) o += `<div class="secret grand" data-hold><div class="dos">Appuie et garde le doigt</div><div class="face">${PORTRAITS(A.carte)}<b>${ROLES[A.carte].n}</b><p>${H(ROLES[A.carte].t)}</p></div></div>`;
@@ -3268,7 +3373,7 @@ const UI = {
     const f = v.fin, h = v.moi === v.hote, g = f.gagnants.includes(v.moi);
     this.met('#tete', `<div class="barre"><b>Fin de la partie</b>${this.ui('Quitter', 'quitter', 'petit')}</div>`);
     this.met('#corps', `<div class="titre fin-${f.camp}"><h1>${H(f.titre)}</h1><p>${H(f.sous || '')}</p>${f.camp !== 'stop' ? `<p class="toi">${g ? 'Tu as gagné.' : 'Tu as perdu.'}</p>` : ''}</div>
-      <section class="bloc"><h2>Qui était qui</h2><ul class="bilan">${v.players.map(p => p.role ? `<li class="${p.gagne ? 'g' : ''}">${PORTRAITS(p.role)}<div><b>${H(p.name)}${p.amour ? ' <i class="cr">♥</i>' : ''}</b><span class="${ROLES[p.role].camp}">${ROLES[p.role].n}${p.role0 !== p.role ? `, d'abord ${ROLES[p.role0].n}` : ''}</span></div><em>${p.gagne ? 'gagne' : p.alive ? 'en vie' : 'éliminé'}</em></li>` : '').join('')}</ul></section>
+      <section class="bloc"><h2>Qui était qui</h2><ul class="bilan">${v.players.map((p, i) => p.role ? `<li class="${p.gagne ? 'g' : ''}">${this.fen(p, i)}${PORTRAITS(p.role)}<div><b>${H(p.name)}${p.amour ? ' <i class="cr">♥</i>' : ''}</b><span class="${ROLES[p.role].camp}">${ROLES[p.role].n}${p.role0 !== p.role ? `, d'abord ${ROLES[p.role0].n}` : ''}</span></div><em>${p.gagne ? 'gagne' : p.alive ? 'en vie' : 'éliminé'}</em></li>` : '').join('')}</ul></section>
       <section class="bloc"><h2>L'histoire</h2>${this.histoire(v)}</section>`);
     this.met('#bas', `<div class="barre bas">${h ? this.hb('Rejouer avec les mêmes', { cmd: 'rejouer' }, 'bt fort') : '<p>Le créateur peut relancer une partie.</p>'}</div>`);
   },
@@ -3290,12 +3395,18 @@ const UI = {
       b = `<div class="actions">${this.hb(v.pause ? 'Reprendre' : 'Mettre en pause', { cmd: 'pause' }, 'bt fort')}${this.hb('Ajouter 1 minute', { cmd: 'plus' }, 'bt', st && !v.pause ? '' : 'disabled')}${this.hb(st && st.key === 'debat' ? 'Passer au vote' : 'Passer à la suite', { cmd: 'next' }, 'bt', saut && !v.pause ? '' : 'disabled')}</div>
       <h3>Joueur bloqué ou parti</h3><p class="aide">Il reste dans la partie sans jouer, le minuteur avance pour lui.</p><div class="puces">${v.players.filter(p => p.alive && !p.bot && p.id !== v.moi).map(p => this.hb(H(p.name) + (p.online ? '' : ' (absent)'), { cmd: 'kick', id: p.id }, '')).join('') || '<span class="aide">Personne.</span>'}</div>${opt}${this.hb('Arrêter la partie', { cmd: 'stop' }, 'bt danger')}`;
     }
+    if (f === 'image') {
+      t = Img.c ? 'Cadre ton image' : 'Mon image';
+      b = Img.c ? `<p class="centre aide">Glisse pour déplacer, écarte deux doigts pour zoomer.</p><canvas id="cadre" width="504" height="588"></canvas><label for="zoom">Zoom</label><input type="range" id="zoom" min="1" max="5" step="0.01" value="1"><div class="actions">${this.ui('C\'est bon', 'imgok', 'fort')}${this.ui('Annuler', 'imgnon')}</div>`
+        : `<div class="actions"><label class="bt fort fic">Choisir une image<input type="file" accept="image/*"></label><label class="bt fic">Prendre une photo<input type="file" accept="image/*" capture="user"></label></div>
+        <h3>Ou un dessin</h3><div class="dessins">${DESSINS.map(d => `<button data-ui="d:${d}" class="${Img.mienne() === 'd:' + d ? 'on' : ''}" aria-label="${d}">${this.fen({ name: d, av: 'd:' + d }, 0, 'moyen')}</button>`).join('')}</div>${Img.mienne() ? `<div class="actions">${this.ui('Enlever mon image', 'imgzero')}</div>` : ''}<p class="aide">Ton image est envoyée seulement aux téléphones de la partie.</p>`;
+    }
     if (f === 'regles') { t = 'Les personnages'; b = `<p>Le village gagne quand tous les loups sont éliminés. Les loups gagnent quand il ne reste qu'eux. Les éliminés gagnent ou perdent avec leur camp.</p>${Object.keys(ROLES).map(r => this.fiche(r)).join('')}`; }
     if (f && f.startsWith('r:')) { t = ROLES[f.slice(2)].n; b = this.fiche(f.slice(2)); }
     if (f === 'qr' && v) { t = 'Scanne pour entrer'; const q = qrcode(0, 'M'); q.addData(location.href.split('#')[0] + '#' + v.code); q.make(); b = `<div class="qr">${q.createSvgTag({ cellSize: 6, margin: 12, scalable: true })}</div><p class="centre">ou le code <b>${H(v.code)}</b></p>`; }
     if (f === 'quitter') { t = 'Quitter ?'; b = `<p>${Net.G ? 'Tu es le créateur : si tu pars, la partie s\'arrête pour tout le monde.' : 'Tu pourras revenir avec le même lien et le même prénom.'}</p><div class="actions">${this.ui('Rester', 'ferme', 'fort')}${this.ui('Quitter', 'quitter!', 'danger')}</div>`; }
     const e = $('#feuille'), cle = b ? `<div class="voile" data-ui="ferme"></div><div class="fiche-c" role="dialog" aria-modal="true" aria-label="${H(t)}"><header><h2>${H(t)}</h2><button class="mini" data-ui="ferme" aria-label="Fermer">✕</button></header><div class="cont">${b}</div></div>` : '';
-    if (this.cf !== cle) { const c = e.querySelector('.cont'), y = c ? c.scrollTop : 0, m = this.ff === f; this.cf = cle; this.ff = f; e.innerHTML = cle; e.className = b ? 'on' : ''; const d = e.querySelector('.cont'); if (d && m) d.scrollTop = y; }
+    if (this.cf !== cle) { const c = e.querySelector('.cont'), y = c ? c.scrollTop : 0, m = this.ff === f; this.cf = cle; this.ff = f; e.innerHTML = cle; Img.peint(e); if (f === 'image') Img.dessine(); e.className = b ? 'on' : ''; const d = e.querySelector('.cont'); if (d && m) d.scrollTop = y; }
   },
   fiche: r => `<article class="perso">${PORTRAITS(r)}<div><h3>${ROLES[r].n}${ROLES[r].neuf ? ' <i>nouveau</i>' : ''}</h3><span class="${ROLES[r].camp}">Camp ${ROLES[r].camp === 'loups' ? 'des loups' : 'du village'}</span><p>${H(ROLES[r].t)}</p></div></article>`,
   /* --- petites animations --- */
@@ -3326,7 +3437,8 @@ const Clic = {
   async micro() { await Voix.micro(); if (Net.vue) Voix.sync(Net.vue, Net.peer); UI.rendre(); },
   coupe() { Voix.coupe = !Voix.coupe; Voix.portes(); UI.rendre(); },
   async partage() { const u = location.href.split('#')[0] + '#' + Net.code; try { if (navigator.share) { await navigator.share({ title: 'Nuit de Crocs', text: `Rejoins mon village, code ${Net.code} :`, url: u }); return; } } catch (e) { if (e.name === 'AbortError') return; } try { await navigator.clipboard.writeText(u); bulle('Lien copié. Colle-le dans un message.'); } catch (e) { prompt('Copie ce lien :', u); } },
-  quitter() { UI.feuille = 'quitter'; UI.rendre(); }, 'quitter!'() { Net.quitter(); }, ferme() { UI.feuille = null; UI.rendre(); },
+  quitter() { UI.feuille = 'quitter'; UI.rendre(); }, 'quitter!'() { Net.quitter(); }, ferme() { UI.feuille = null; Img.c = null; UI.rendre(); },
+  imgok() { Img.valide(); }, imgnon() { Img.c = null; UI.rendre(); }, imgzero() { Img.choisit(null); },
   montre() { UI.geste = 'montre'; UI.feuille = null; UI.rendre(); bulle('Touche la personne à montrer.'); },
   'mix+'() { const d = Net.vue.cfg.deck, m = LS.get('mix', []).filter(x => JSON.stringify(x) !== JSON.stringify(d)); m.unshift({ ...d }); LS.set('mix', m.slice(0, 8)); UI.rendre(); bulle('Cartes enregistrées.'); },
 };
@@ -3335,9 +3447,10 @@ document.addEventListener('click', e => {
   const b = e.target.closest('[data-act],[data-ui],[data-host]'); if (!b || b.disabled) return;
   if (Voix.ctx && Voix.ctx.state !== 'running') Voix.allume();
   if (b.dataset.act) return Net.act(JSON.parse(b.dataset.act));
-  if (b.dataset.host) { const a = JSON.parse(b.dataset.host); if (a.cmd === 'stop' && !confirm('Arrêter la partie pour tout le monde ?')) return; if (a.cmd === 'kick' && !confirm('Retirer ce joueur ?')) return; Net.host(a); if (['next', 'stop', 'kick'].includes(a.cmd) && UI.feuille) { UI.feuille = null; UI.rendre(); } return; }
+  if (b.dataset.host) { const a = JSON.parse(b.dataset.host); if (a.cmd === 'stop' && !confirm('Arrêter la partie pour tout le monde ?')) return; if (a.cmd === 'sansimage' && !confirm('Retirer l\'image de ce joueur ?')) return; if (a.cmd === 'kick' && !confirm('Retirer ce joueur ?')) return; Net.host(a); if (['next', 'stop', 'kick'].includes(a.cmd) && UI.feuille) { UI.feuille = null; UI.rendre(); } return; }
   const u = b.dataset.ui, [k, ...r] = u.split(':'), x = r.join(':');
   if (k === 'f') { UI.feuille = x; return UI.rendre(); } if (k === 'r') { UI.feuille = u; return UI.rendre(); }
+  if (k === 'd') return Img.choisit(u);
   if (k === 'g') { Net.act({ t: 'geste', e: x }); UI.feuille = null; return UI.rendre(); }
   if (k === 'vers') { UI.geste = null; Net.act({ t: 'geste', e: '👉', id: x }); return UI.rendre(); }
   if (k === 'voix') { Meneur.actif = x === '1'; if (!Meneur.actif && 'speechSynthesis' in window) { speechSynthesis.cancel(); Voix.narre = 0; Voix.portes(); } return UI.rendre(); }
