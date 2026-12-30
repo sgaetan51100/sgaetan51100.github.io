@@ -2781,8 +2781,8 @@ class Game {
     if (st.key === 'bouc') { if (id !== st.pid) return; if (a.t === 'pick' && this.P(a.id) && this.P(a.id).alive) st.sel = st.sel.includes(a.id) ? st.sel.filter(x => x !== a.id) : st.sel.concat(a.id); if (a.t === 'ok') st.end = T; return; }
     if (s.phase !== 'nuit') return;
     if (st.key === 'loups' && a.t === 'spy' && p.alive && this.has(p, 'fille') && !st.spy) {
-      const pris = this.rnd() * 100 < s.cfg.risque; st.spy = { id, until: T + 8000, pris };
-      if (pris) { st.full = Math.max(st.full, T + 14000); st.end = Math.max(st.end, T + 14000); this.note(p, `Nuit ${s.night} : les loups t'ont repérée.`); }
+      const pris = this.rnd() * 100 < s.cfg.risque; st.spy = { id, until: Math.max(T, st.start + 6500) + 8000, pris };
+      if (pris) { st.full = Math.max(st.full, st.spy.until + 6000); st.end = Math.max(st.end, st.spy.until + 6000); this.note(p, `Nuit ${s.night} : les loups t'ont repérée.`); }
       return;
     }
     if (st.clos || !this.acteurs(st.key).includes(p)) return;
@@ -2875,7 +2875,7 @@ class Game {
     if (st.key === 'loups' && !this.loup(p) && this.has(p, 'fille')) {
       if (!st.spy) return { titre: 'Petite Fille', txt: `Les loups sont réveillés. Tu peux les espionner 8 secondes${s.cfg.risque ? `, avec ${s.cfg.risque} % de risque d'être repérée` : ''}.`, b: [B('Espionner', { t: 'spy' }, 'fort')] };
       if (st.spy.fini) return { titre: 'Petite Fille', txt: st.spy.pris ? 'Les loups t\'ont repérée. Croise les doigts…' : 'Personne ne t\'a vue. Fais semblant de dormir.' };
-      const L = this.acteurs('loups'); return { titre: st.spy.pris ? 'Ils t\'ont repérée !' : 'Tu espionnes…', txt: s.cfg.mode === 'distance' ? 'Écoute bien : leurs voix sont déformées.' : 'Tu vois ce qu\'ils visent, sans savoir qui ils sont.', lignes: this.ordreLoups(L).map((q, i) => `Loup ${i + 1} ${st.picks[q.id] ? 'vise ' + nom(st.picks[q.id]) : 'hésite'}`) };
+      const L = this.acteurs('loups'); return { titre: st.spy.pris ? 'Ils t\'ont repérée !' : 'Tu espionnes…', txt: s.cfg.mode === 'distance' ? 'Écoute bien : leurs voix sont changées.' : 'Tu vois ce qu\'ils visent, sans savoir qui ils sont.', lignes: this.ordreLoups(L).map((q, i) => `Loup ${i + 1} ${st.picks[q.id] ? 'vise ' + nom(st.picks[q.id]) : 'hésite'}`) };
     }
     if (!this.acteurs(st.key).includes(p)) return null;
     const vue = i => ({ id: i, role: this.P(i).role }), der = st.vues && st.vues.length ? vue(st.vues[st.vues.length - 1]) : null;
@@ -3046,8 +3046,22 @@ document.addEventListener('input', e => { if (e.target.id === 'zoom') Img.zoom(+
 })();
 
 /* ===== Son : vocal entre téléphones, voix du meneur, bruitages ===== */
-const ROBOT = `registerProcessor('robot',class extends AudioWorkletProcessor{constructor(){super();this.b=new Float32Array(8192);this.w=0;this.p=0;this.t=0}
-process(I,O){const x=I[0]&&I[0][0],y=O[0][0],G=2600,r=.68,b=this.b,M=8191;for(let k=0;k<y.length;k++){b[this.w]=x?x[k]:0;this.p=(this.p+(1-r)/G)%1;let s=0;for(const q of[this.p,(this.p+.5)%1]){const d=q*G,i=Math.floor(d),f=d-i,g=1-Math.abs(2*q-1);s+=g*(b[(this.w-i)&M]*(1-f)+b[(this.w-i-1)&M]*f)}this.t+=6.2832*52/sampleRate;y[k]=s*(.45+.55*Math.sin(this.t))*1.7;this.w=(this.w+1)&M}for(let c=1;c<O[0].length;c++)O[0][c].set(y);return true}})`;
+const ROBOT = `// hauteur ramenée vers une voix commune (grave -> plus haut, aigu -> plus bas), raccords alignés
+registerProcessor('robot', class extends AudioWorkletProcessor {
+  constructor(){super();const P=this.P=Object.assign({cible:165,tube:1},null);this.M=16384;this.b=new Float32Array(this.M);this.w=0;this.L=Math.round(sampleRate*.032);this.X=Math.round(sampleRate*.010);this.r=1.34;this.haut=true;this.on=true;this.z=[0,0,0];if(this.port)this.port.onmessage=e=>{if(e.data&&!this.on){this.pos=this.pos2=this.w-this.X-700;this.k=0;this.c=0}this.on=e.data};this.pos=0;this.pos2=0;this.k=0;this.f0=0;this.c=0;this.init=0;this.n=0;this.pic=.02;this.h=Math.round(sampleRate/8000)}
+  at(p){const i=Math.floor(p),f=p-i;return this.b[i&this.M-1]*(1-f)+this.b[i+1&this.M-1]*f}
+  hauteur(){const h=this.h,N=320,e=this.w-1,g=i=>this.b[e-i*h&this.M-1];let e0=0;for(let i=0;i<N;i++)e0+=g(i)**2;if(e0<N*2e-6)return 0;let m=0,ml=0;const C=[];for(let l=20;l<=115;l++){let s=0,q=0;for(let i=0;i<N;i++){s+=g(i)*g(i+l);q+=g(i+l)**2}const c=s/Math.sqrt(e0*q+1e-12);C[l]=c;if(c>m){m=c;ml=l}}for(let l=20;l<ml*.7;l++)if(C[l]>.88*m&&C[l]>(C[l-1]||0)&&C[l]>=C[l+1]){ml=l;break}return m>.6?sampleRate/h/ml:0}
+  process(I,O){const y=O[0][0],x=I[0]&&I[0][0];if(!y)return true;if(!x){y.fill(0);return true}const{P,L,X,M}=this;
+    for(let k=0;k<y.length;k++){this.b[this.w&M-1]=x[k];this.w++;
+      if(this.w%(this.on?960:4800)===0){const f=this.hauteur();if(f){const l=Math.log2(f);this.f0=this.init?this.f0+(l-this.f0)*(this.init<25?.15:.02):l;this.init++;const F=2**this.f0;if(this.init<25)this.haut=F<P.cible;else if(F>P.cible*1.12)this.haut=false;else if(F<P.cible*.9)this.haut=true;const q=P.cible/F;this.r=this.haut?Math.max(1.3,Math.min(1.5,q*1.1)):Math.max(.6,Math.min(.74,q))}}
+      if(!this.on){y[k]=0;continue}
+      if(this.k--<=0){ // nouveau grain : on cherche le raccord le plus ressemblant
+        const old=this.pos,r=this.r,base=this.w-(r>1?L*r+X*2+400:X+700);let best=-9,bp=base;for(let d=0;d<600;d+=6){const p=base-d;let s=0,a=1e-9,c=1e-9;for(let i=0;i<X;i+=6){const u=this.at(old+i*r),v=this.at(p+i*r);s+=u*v;a+=u*u;c+=v*v}s/=Math.sqrt(a*c);if(s>best){best=s;bp=p}}
+        this.pos2=old;this.pos=bp;this.c=X;this.k=L-X}
+      let o=this.at(this.pos);if(this.c>0){const g=this.c/X;o=o*(1-g)+this.at(this.pos2)*g;this.pos2+=this.r;this.c--}this.pos+=this.r;
+      if(P.tube){const z=this.z;z[0]+=(o-z[0])*2*Math.PI*230/sampleRate;const a=o-z[0];z[1]+=(a-z[1])*.42;z[2]+=(z[1]-z[2])*.42;o=z[2]}const po=Math.abs(o);this.pic+=(po-this.pic)*(po>this.pic?400/sampleRate:.8/sampleRate);y[k]=Math.tanh(o/Math.max(this.pic,.004)*.6)}
+    for(let c=1;c<O[0].length;c++)O[0][c].set(y);return true}
+});`;
 const Voix = {
   ctx: null, mic: null, master: null, robot: null, liens: new Map(), coupe: false, narre: 0, etat: 'eteint', analyse: null,
   async allume() { // après un appui de l'utilisateur
@@ -3098,6 +3112,7 @@ const Voix = {
   portes() {
     if (!this.ctx || !this.v) return; const t = this.ctx.currentTime, a = new Set(this.v.voix.a), r = new Set(this.v.voix.robot);
     this.master.gain.setTargetAtTime(this.coupe || Date.now() < this.narre ? 0 : 1, t, .03);
+    if (this.robot && this.rOn !== r.size > 0) { this.rOn = r.size > 0; this.robot.port.postMessage(this.rOn); }
     this.liens.forEach(L => { L.gd.gain.setTargetAtTime(a.has(L.pid) ? 1 : 0, t, .02); L.gr.gain.setTargetAtTime(r.has(L.pid) ? 1 : 0, t, .02); });
   },
   niveau(an) { if (!an) return 0; const b = this.buf || (this.buf = new Uint8Array(512)); an.getByteTimeDomainData(b); let m = 0; for (let i = 0; i < 512; i++) { const d = Math.abs(b[i] - 128); if (d > m) m = d; } return m; },
