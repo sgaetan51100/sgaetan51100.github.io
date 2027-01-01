@@ -98,7 +98,7 @@ label{display:block;font-weight:700;margin:0 0 6px}
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;transition-duration:.01s!important}#etoiles i{animation:none}}
 
 /* ===== choix du jeu ===== */
-.jeux{display:grid;grid-template-columns:1fr 1fr;gap:10px}.cj{display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:2px;border-radius:18px;padding:12px;min-width:0}.cj.crocs{background:#4a2f66;color:#fdf6e3}.cj.qui{background:#0f5f70;color:#fdf6e3}.cj .fr{display:flex;gap:4px;width:100%;margin-bottom:6px;align-items:flex-end}.cj .fr svg{width:32%;height:auto}.cj b{font:600 27px/1 "Grenze Gotisch",serif}.cj span{font-size:16px;line-height:1.2}.cj small{font-size:15px;font-weight:700;color:var(--lueur);margin-top:auto;padding-top:4px}.cj:active{transform:scale(.97)}
+.jeux{display:grid;grid-template-columns:1fr 1fr;gap:10px}.cj{display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:2px;border-radius:18px;padding:12px;min-width:0}.cj.crocs{background:#4a2f66;color:#fdf6e3}.cj.qui{background:#0f5f70;color:#fdf6e3}.cj .fr{display:flex;gap:4px;width:100%;margin-bottom:6px;align-items:flex-end}.cj .fr>*{width:32%;height:auto}.cj .fr canvas{border-radius:10px}.cj b{font:600 27px/1 "Grenze Gotisch",serif}.cj span{font-size:16px;line-height:1.2}.cj small{font-size:15px;font-weight:700;color:var(--lueur);margin-top:auto;padding-top:4px}.cj:active{transform:scale(.97)}
 .e-accueil .lien{min-height:44px}
 /* ===== C'est qui ? ===== */
 body.qui{--fond:#0f4c5c;--bloc:rgba(5,38,48,.5);--trait:rgba(255,243,220,.2);--bt:#1c6a7d;--doux:#b9dbe0;--lueur:#ffb627;--lune:#fff3dc}
@@ -106,16 +106,17 @@ body.qui{--fond:#0f4c5c;--bloc:rgba(5,38,48,.5);--trait:rgba(255,243,220,.2);--b
 .rolej{min-height:40px;padding:4px 14px;border-radius:20px;background:var(--bt);font-weight:700;font-size:16px;box-shadow:inset 0 0 0 1.5px var(--trait)}.rolej.on{background:var(--lueur);color:var(--encre);box-shadow:none}.gens small{font-size:16px;color:var(--doux)}.pts{font:600 30px/1 "Grenze Gotisch",serif;color:var(--lueur)}
 .e-jeuQ #corps{padding:8px 10px 12px}
 .duo{display:flex;gap:8px;padding:8px 10px 2px;align-items:stretch}.dj{flex:1;min-width:0;display:flex;align-items:center;gap:8px;background:var(--bloc);border-radius:14px;padding:6px 8px}.dj.on{box-shadow:0 0 0 3px var(--lueur)}.dj.off{opacity:.55}.dj>div{min-width:0}.dj b{display:block;line-height:1.05;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.dj div span{font-size:15px;color:var(--doux);white-space:nowrap}
-.monv{width:62px;flex:0 0 auto;background:#fff3dc;color:var(--encre);border-radius:14px;padding:3px 3px 2px;text-align:center;position:relative;user-select:none;-webkit-user-select:none;touch-action:none}.monv svg{display:block;width:44px;margin:0 auto}.monv small{display:block;font-size:12px;line-height:1.1;font-weight:700}.monv .dos{position:absolute;inset:0;border-radius:inherit;display:grid;place-items:center;background:#e36414;color:#fff;font-weight:700;font-size:13px;line-height:1.05;padding:4px}.monv.vu .dos{display:none}.monv.cache .face{visibility:hidden}.monv.cache.vu .face{visibility:visible}.monv.cache.vu{transform:scale(1.9);transform-origin:top right;z-index:5;box-shadow:0 8px 24px rgba(0,0,0,.4)}
+.monv{width:62px;flex:0 0 auto;background:#fff3dc;color:var(--encre);border-radius:14px;padding:3px 3px 2px;text-align:center;position:relative;user-select:none;-webkit-user-select:none;touch-action:none}.monv .visage{width:44px;margin:0 auto;border-radius:9px}.monv small{display:block;font-size:12px;line-height:1.1;font-weight:700}.monv .dos{position:absolute;inset:0;border-radius:inherit;display:grid;place-items:center;background:#e36414;color:#fff;font-weight:700;font-size:13px;line-height:1.05;padding:4px}.monv.vu .dos{display:none}.monv.cache .face{visibility:hidden}.monv.cache.vu .face{visibility:visible}.monv.cache.vu{transform:scale(1.9);transform-origin:top right;z-index:5;box-shadow:0 8px 24px rgba(0,0,0,.4)}
 .visage{display:block;width:100%;height:auto}
-.tuiles{display:grid;gap:7px;grid-template-columns:repeat(5,1fr)}.tuiles.n16{grid-template-columns:repeat(4,1fr)}
-.tuile{position:relative;perspective:500px;aspect-ratio:100/108;-webkit-touch-callout:none;user-select:none;-webkit-user-select:none}.tuile span{position:absolute;inset:0;border-radius:12px;backface-visibility:hidden;-webkit-backface-visibility:hidden;transition:transform .28s}.tuile .dv{background:#fff3dc;display:grid;place-items:center;padding:2px}.tuile .ds{background:#0b3b48;box-shadow:inset 0 0 0 2px #1c6a7d;color:#2f8399;display:grid;place-items:center;font:600 34px/1 "Grenze Gotisch",serif;transform:rotateY(180deg)}.tuile.bas .dv{transform:rotateY(-180deg)}.tuile.bas .ds{transform:none}
+.tuiles{display:grid;gap:6px;grid-template-columns:repeat(5,1fr)}.tuiles.n16{grid-template-columns:repeat(4,1fr)}.tuiles.n36{grid-template-columns:repeat(6,1fr);gap:5px}
+.tuile{position:relative;perspective:500px;aspect-ratio:180/222;-webkit-touch-callout:none;user-select:none;-webkit-user-select:none}.tuile>span{position:absolute;inset:0;border-radius:9px;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden;transition:transform .28s}.tuile .dv{background:#cfe6d2 linear-gradient(#123c46,#3b8a8b 55%,#cfe6d2) 0 -2px/100% 92% no-repeat;border:2px solid #fff3dc}.tuile .dv .visage{width:90%;margin:-2px auto 0}.tuile .dv em{position:absolute;left:0;right:0;bottom:0;background:#fff3dc;color:#1d1a38;font:700 13px/15px "Alegreya Sans",sans-serif;text-align:center;white-space:nowrap}.n16 .dv em{font-size:16px;line-height:19px}.n36 .dv em{font-size:12px;line-height:13px}.tuile .ds{background:#0b3b48;box-shadow:inset 0 0 0 2px #1c6a7d;color:#2f8399;display:grid;place-items:center;font:600 34px/1 "Grenze Gotisch",serif;transform:rotateY(180deg)}.tuile.bas .dv{transform:rotateY(-180deg)}.tuile.bas .ds{transform:none}
+.visage.ok{animation:venir .25s}canvas.visage{opacity:0}canvas.visage.ok{opacity:1}@keyframes venir{from{opacity:0}}
 .vise .tuile .dv{box-shadow:0 0 0 2px var(--lueur)}.tuile.sel .dv{box-shadow:0 0 0 5px #e36414!important}.tuile.sel{z-index:1}
 .panneauq{background:#0c4351;padding:12px 16px 12px;text-align:center;border-radius:22px 22px 0 0;min-height:128px;display:flex;flex-direction:column;justify-content:center}.panneauq h2{font-size:29px}.panneauq h2 i{font:700 18px/1.1 "Alegreya Sans",sans-serif}.panneauq p{margin-top:4px;line-height:1.25}.panneauq strong{color:#ffc9a8}.panneauq .actions{margin-top:10px;flex-wrap:nowrap}.panneauq .bt{min-height:52px;padding:8px 12px}
 em.oui,em.non{font-style:normal;font-weight:800;padding:0 10px;border-radius:10px;color:#1d1a38;background:#7fd1ae}em.non{background:#ff9d7a}.bt.oui{background:#7fd1ae;color:#1d1a38;box-shadow:none;font-size:22px}.bt.non{background:#ff9d7a;color:#1d1a38;box-shadow:none;font-size:22px}.bt.danger2{background:#e36414;color:#fff;box-shadow:none}
 .quai button:disabled{opacity:.4}.puces .deja{opacity:.5}
-#loupe{position:fixed;left:50%;top:44%;transform:translate(-50%,-50%);width:min(78vw,340px);background:#fff3dc;border-radius:30px;padding:14px;z-index:25;box-shadow:0 20px 60px rgba(0,0,0,.55);pointer-events:none}
-.paire{display:flex;gap:12px;margin-top:12px}.paire figure{margin:0;flex:1;background:#fff3dc;color:var(--encre);border-radius:18px;padding:8px;text-align:center;max-width:160px}.paire figcaption{font-weight:700}.paire .rate{background:#ffc9a8}
+#loupe b{display:block;text-align:center;color:#1d1a38;font:600 40px/1 "Grenze Gotisch",serif;padding-top:8px}#loupe img{border-radius:20px}#loupe{position:fixed;left:50%;top:44%;transform:translate(-50%,-50%);width:min(78vw,340px);background:#fff3dc;border-radius:30px;padding:14px;z-index:25;box-shadow:0 20px 60px rgba(0,0,0,.55);pointer-events:none}
+.paire{display:flex;gap:12px;margin-top:12px}.paire figure{margin:0;flex:1;background:#fff3dc;color:var(--encre);border-radius:18px;padding:8px;text-align:center;max-width:160px}.paire figcaption{font-weight:800;font-size:20px;line-height:1.05;padding-top:5px}.paire figcaption small{display:block;font-weight:400;font-size:15px}.paire .visage{border-radius:12px}.paire .rate{background:#ffc9a8}
 .e-finQ .barre.bas .bt{flex:1 1 30%}
 .e-accueil .titre p{max-width:12em}
 </style></head>
@@ -2972,7 +2973,9 @@ if (typeof module !== 'undefined') module.exports = { Game, ROLES, SCENARIOS, de
 // un visage = 14 chiffres : peau, couleur des cheveux, coiffure, yeux, sourcils, lunettes, barbe, chapeau, nez, bouche, boucles d'oreilles, rousseur, grain de beauté, joues roses
 const TR = { p: 0, c: 1, k: 2, y: 3, s: 4, l: 5, b: 6, h: 7, n: 8, m: 9, o: 10, r: 11, g: 12, j: 13 };
 const tr = (f, t) => +f[TR[t]];
+const estFemme = f => { if (tr(f, 'b')) return false; const k = tr(f, 'k'); if (k === 1 || k === 4) return true; if (k === 3) return false; return (tr(f, 'p') * 3 + tr(f, 'c') * 5 + tr(f, 'l') * 2 + tr(f, 'h')) % (k === 2 ? 2 : 4) === 0; };
 const QUESTIONS = [
+  ['Qui', [['femme', 'C\'est une femme ?', f => estFemme(f)], ['homme', 'C\'est un homme ?', f => !estFemme(f)]]],
   ['Cheveux', [
     ['noirs', 'Les cheveux noirs ?', f => tr(f, 'k') !== 3 && tr(f, 'c') === 0], ['bruns', 'Les cheveux bruns ?', f => tr(f, 'k') !== 3 && tr(f, 'c') === 1], ['blonds', 'Les cheveux blonds ?', f => tr(f, 'k') !== 3 && tr(f, 'c') === 2], ['roux', 'Les cheveux roux ?', f => tr(f, 'k') !== 3 && tr(f, 'c') === 3], ['gris', 'Les cheveux gris ?', f => tr(f, 'k') !== 3 && tr(f, 'c') === 4],
     ['longs', 'Les cheveux longs ?', f => tr(f, 'k') === 1], ['boucles', 'Les cheveux bouclés ?', f => tr(f, 'k') === 2], ['chauve', 'Le crâne chauve ?', f => tr(f, 'k') === 3], ['chignon', 'Un chignon ?', f => tr(f, 'k') === 4], ['pics', 'Les cheveux en pics ?', f => tr(f, 'k') === 5]]],
@@ -2986,7 +2989,8 @@ const NIVEAUX = { facile: { n: 16, jum: 0, ecart: 4, min: 2, col: 4 }, normal: {
 function visageHasard(rnd) {
   const ch = a => { let x = rnd() * a.reduce((u, v) => u + v, 0); for (let i = 0; i < a.length; i++) if ((x -= a[i]) < 0) return i; return 0; };
   const h = ch([62, 13, 12, 13]), b = ch([62, 19, 19]), k = h ? [0, 1, 2][ch([4, 3, 3])] : b ? [0, 2, 3, 5][ch([3, 2, 3, 2])] : ch([22, 24, 19, 8, 14, 13]);
-  return [ch([3, 3, 3, 3]), ch([1, 1, 1, 1, 1]), k, ch([4, 3, 3]), ch([6, 4]), ch([56, 22, 22]), b, h, ch([6, 4]), ch([30, 26, 25, 19]), ch([66, 34]), ch([70, 30]), ch([70, 30]), ch([70, 30])].join('');
+  const p = ch([4, 3.2, 2.4, 2]), c = ch([[1, 1.4, 1.9, 1.9, 1], [1, 1.4, 1.6, 1.5, 1.2], [3, 2, .3, .4, 1.6], [3.5, 1.6, 0, 0, 1.6]][p]);
+  return [p, c, k, ch([4, 3, 3]), ch([6, 4]), ch([56, 22, 22]), b, h, ch([6, 4]), ch([30, 26, 25, 19]), ch([66, 34]), ch([70, 30]), ch([70, 30]), ch([70, 30])].join('');
 }
 const ecartV = (a, b) => { let d = 0; for (let i = 0; i < 14; i++) if (a[i] !== b[i] && !(i === 1 && a[2] === '3' && b[2] === '3' && a[6] === '0' && b[6] === '0')) d++; return d; };
 function jumeau(f, rnd) { // le même, à un petit détail près
@@ -2997,51 +3001,140 @@ function grilleVisages(niv, rnd) {
   for (let e = 0; e < 400 && note > 0; e++) {
     const base = []; let g = 0; while (base.length < N.n - N.jum && g++ < 4000) { const f = visageHasard(rnd); if (base.every(x => ecartV(x, f) >= N.ecart)) base.push(f); }
     const L = base.slice(); let i = 0, t = 0; while (L.length < N.n && t++ < 900) { const f = i < N.jum ? jumeau(base[i % base.length], rnd) : visageHasard(rnd); if (!L.includes(f) && L.every(x => ecartV(x, f) >= 1)) { L.push(f); i++; } }
-    let m = 0; for (const k in QTOUT) { const c = L.filter(QTOUT[k][2]).length; if (c === 1) m += 3; else if (c && c < N.min) m += .5; else if (!c) m += .7; if (c > N.n * .6) m += c - N.n * .6; }
+    let m = 0; for (const k in QTOUT) { const c = L.filter(QTOUT[k][2]).length; if (c === 1) m += 3; else if (c && c < N.min) m += .5; else if (!c) m += .7; if (k === 'homme' || k === 'femme') { if (c > N.n * .62) m += c - N.n * .62; } else if (c > N.n * .6) m += c - N.n * .6; }
     if (m < note) { note = m; mieux = L; }
   }
   for (let i = mieux.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [mieux[i], mieux[j]] = [mieux[j], mieux[i]]; } return mieux;
 }
-const VISAGE = f => {
-  const t = k => tr(f, k), I = '#1d1a38', P = ['#f9d5b5', '#e8b083', '#bd7f52', '#83502f'][t('p')], O = ['#eeb994', '#d3925f', '#9c6239', '#63391f'][t('p')], C = ['#25202e', '#7b4727', '#f3c84e', '#e0641f', '#b4b8c4'][t('c')], CF = ['#3d3549', '#925733', '#d9a92c', '#b94c12', '#8f94a3'][t('c')];
-  const k = t('k'), h = t('h'), x = (a, b, r, c) => `<circle cx="${a}" cy="${b}" r="${r}" fill="${c}"/>`, l = (d, w, c) => `<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`; let o = '';
-  // derrière la tête
-  if (k === 1) o += `<path d="M17 58Q15 18 50 18t33 40v42q-8 7-17 4H34q-9 3-17-4z" fill="${C}"/>`;
-  if (k === 2) o += [[20, 46], [16, 58], [19, 71], [80, 46], [84, 58], [81, 71], [27, 34], [73, 34]].map(a => x(a[0], a[1], 9.5, C)).join('');
-  if (k === 4) o += x(50, 13, 11.5, C) + l('M41 16q9 6 18 0', 2.4, CF);
-  o += `<ellipse cx="22" cy="63" rx="5.5" ry="7.5" fill="${O}"/><ellipse cx="78" cy="63" rx="5.5" ry="7.5" fill="${O}"/>`;
-  if (t('o')) o += x(21, 74.5, 4, '#ffc21a') + x(79, 74.5, 4, '#ffc21a') + x(21, 74.5, 1.6, '#a86a00') + x(79, 74.5, 1.6, '#a86a00');
-  o += `<path d="M23 54q0-27 27-27t27 27v12q0 31-27 33-27-2-27-33z" fill="${P}"/>`;
-  // joues et détails
-  if (t('j')) o += x(31, 74, 6.5, '#f2728099') + x(69, 74, 6.5, '#f2728099');
-  if (t('r')) o += [[30, 69], [35, 72], [29.5, 75], [37, 67.5], [70, 69], [65, 72], [70.5, 75], [63, 67.5]].map(a => x(a[0], a[1], 1.5, ['#c9743c', '#a3552a', '#6b3517', '#4a2410'][t('p')])).join('');
-  if (t('b') === 1) o += `<path d="M23 62q0 36 27 41 27-5 27-41-3 10-8 14-5 13-19 13T31 76q-5-4-8-14z" fill="${C}"/>` + l('M40 95l2 4M50 96v5M60 95l-2 4', 1.8, CF);
-  // cheveux devant
-  if (k === 0) o += `<path d="M22 57Q18 21 50 21t28 36q-3-12-9-16-10 4-20 0-11 0-18 2-6 4-9 14z" fill="${C}"/>`;
-  if (k === 1) o += `<path d="M21 62Q18 21 50 21t29 41Q76 42 52 33 30 42 21 62z" fill="${C}"/>` + l('M52 23v9', 2, CF);
-  if (k === 2) o += [[29, 34], [38, 27], [50, 25], [62, 27], [71, 34], [33, 40], [44, 35], [56, 35], [67, 40]].map(a => x(a[0], a[1], 8.5, C)).join('') + l('M35 29q4-4 8 0M52 28q4-4 8 0M30 39q3-3 6 0M62 38q3-3 6 0', 1.8, CF);
-  if (k === 3) o += l('M36 38q5-6 12-6', 3.4, '#ffffff99');
-  if (k === 4) o += `<path d="M22 58Q20 22 50 22t28 36Q75 38 50 36 25 38 22 58z" fill="${C}"/>` + l('M37 25q-8 6-11 17M63 25q8 6 11 17', 1.8, CF);
-  if (k === 5) o += `<path d="M22 56l-6-15 10 2-3-16 12 7 2-16 11 11 7-13 6 14 12-9-1 16 12-5-5 14 7 0-8 10q-3-9-9-12H32q-7 3-10 12z" fill="${C}"/>`;
-  // yeux, sourcils
-  o += ['38', '62'].map(a => `<ellipse cx="${a}" cy="59" rx="7.6" ry="6.8" fill="#fff"/>` + x(a, 59.3, 4.7, ['#7a4420', '#2f8fe8', '#3aa63f'][t('y')]) + x(a, 59.3, 2.1, I) + x(+a + 1.5, 57.6, 1.2, '#fff')).join('');
-  const S = k === 3 ? ['#25202e', '#7b4727', '#c99a22', '#b94c12', '#8f94a3'][t('c')] : CF === '#3d3549' ? '#25202e' : CF; o += t('s') ? l('M29 49.500q8-5 16 0M55 49.500q8-5 16 0', 5.4, S) : l('M31 49.500q7-4 14 0M55 49.500q7-4 14 0', 1.9, S);
-  if (t('l') === 1) o += `<g fill="#bfe3ff44" stroke="${I}" stroke-width="2.800"><circle cx="37.500" cy="59.500" r="11"/><circle cx="62.500" cy="59.500" r="11"/></g>` + l('M48.500 58h3M26.500 58l-4-1M73.500 58l4-1', 2.8, I);
-  if (t('l') === 2) o += `<g fill="#ffd6d644" stroke="#c0273f" stroke-width="3"><rect x="26" y="51" width="21" height="16" rx="3"/><rect x="53" y="51" width="21" height="16" rx="3"/></g>` + l('M47 57h6M26 57l-4-1M74 57l4-1', 3, '#c0273f');
-  // nez, bouche
-  o += t('n') ? `<ellipse cx="50" cy="71" rx="8.5" ry="7" fill="${O}"/>` + x(46.5, 73, 1.4, '#00000055') + x(53.5, 73, 1.4, '#00000055') : l('M50 65q-4 7 1 7.500', 2.4, O);
-  const M = '#8e1f35'; o += [l('M41 83q9 7 18 0', 3, M), `<path d="M39 81h22q-2 11-11 11t-11-11z" fill="${M}"/><path d="M41 81h18v4.500H41z" fill="#fff"/>`, l('M41 87q9-8 18 0', 3, M), `<path d="M39 81h22q-2 11-11 11t-11-11z" fill="${M}"/><path d="M41 81h6v4.500h-6zM52.500 81H59v4.500h-6.500z" fill="#fff"/>`][t('m')];
-  if (t('b') === 2) o += `<path d="M50 76.500q-5-4-10-1-5 3-9 1 3 7 10 6 6 0 9-3 3 3 9 3 7 1 10-6-4 2-9-1-5-3-10 1z" fill="${C}" stroke="${CF}" stroke-width=".8"/>`;
-  if (t('g')) o += x(64, 76, 2.8, '#22100a');
-  // sur la tête
-  if (h) o += '<g transform="translate(0 -3)">';
-  if (h === 1) o += `<path d="M20 45Q20 15 50 15t30 30z" fill="#2f6fd0"/><path d="M50 40q34-2 46 9-16 2-46-1z" fill="#1f4c96"/>` + x(50, 15, 3, '#1f4c96');
-  if (h === 2) o += `<path d="M20 44Q20 13 50 13t30 31z" fill="#d23b52"/><path d="M17 37h66v11H17z" fill="#f4e6ea"/>` + l('M27 38v9M37 38v9M47 38v9M57 38v9M67 38v9M77 38v9', 1.8, '#d9b9c1') + x(50, 11, 7, '#f4e6ea');
-  if (h === 3) o += `<path d="M27 42l4-29q19-7 38 0l4 29z" fill="#3e7d4b"/><path d="M28 34h44l1 8H27z" fill="#ffc21a"/><ellipse cx="50" cy="43" rx="42" ry="6" fill="#2f6139"/>`;
-  if (h) o += '</g>';
-  return `<svg class="visage" viewBox="0 0 100 108" aria-hidden="true">${o.replace(/(\.\d)00/g, '$1')}</svg>`;
+const PRENOMS = [['Alice', 'Anaïs', 'Béa', 'Camille', 'Chloé', 'Clara', 'Élise', 'Fanny', 'Flora', 'Gisèle', 'Inès', 'Iris', 'Jade', 'Jeanne', 'Julie', 'Karine', 'Lina', 'Lola', 'Louise', 'Lucie', 'Manon', 'Marion', 'Nadia', 'Nina', 'Odile', 'Olga', 'Pauline', 'Rose', 'Sonia', 'Yasmine', 'Zoé', 'Agathe', 'Coline', 'Estelle', 'Ingrid', 'Mélanie'], ['Abel', 'Adam', 'Amir', 'Arthur', 'Aurèle', 'Bruno', 'Cédric', 'Damien', 'Denis', 'Diego', 'Émile', 'Fabien', 'Félix', 'Gaspard', 'Gilles', 'Hugo', 'Idriss', 'Igor', 'Jules', 'Karim', 'Léon', 'Loïc', 'Lucas', 'Marius', 'Mehdi', 'Nathan', 'Nino', 'Oscar', 'Pablo', 'Quentin', 'Rémi', 'Sacha', 'Simon', 'Théo', 'Ugo', 'Victor', 'Walid', 'Yann', 'Zacharie']];
+const prenoms = (g, rnd) => { const L = PRENOMS.map(a => a.slice()); return g.map(f => { const a = L[estFemme(f) ? 0 : 1]; return a.length ? a.splice(Math.floor(rnd() * a.length), 1)[0] : '?'; }); };
+if (typeof module !== 'undefined') module.exports = { grilleVisages, QTOUT, QUESTIONS, NIVEAUX, ecartV, tr, estFemme, prenoms };
+
+/* ===== C'est qui ? : portraits peints (personnages originaux, dessinés par le code) ===== */
+const PEAU = [
+  { h: '#ffe9d6', l: '#fbd3b3', b: '#eeb48c', s: '#c67f57', d: '#8b4a2e', r: '#e2604f', lv: '#c4564f' },
+  { h: '#fbdcb4', l: '#eebb88', b: '#d79a63', s: '#a4683a', d: '#68391b', r: '#cf553c', lv: '#b34c40' },
+  { h: '#e0b084', l: '#c58e5e', b: '#a66e41', s: '#744521', d: '#40210d', r: '#a8402c', lv: '#8f3b33' },
+  { h: '#b98562', l: '#8f5d3f', b: '#6f432a', s: '#452513', d: '#230f06', r: '#8c3626', lv: '#7a3030' }];
+const POIL = [['#08070c', '#221f2b', '#454053', '#8a86a0'], ['#2b1408', '#5c3118', '#8b5230', '#c98f5f'], ['#8f5f12', '#d29c2e', '#f3cb62', '#fff1b8'], ['#70210a', '#b84713', '#e6762b', '#ffb877'], ['#666b79', '#a3a8b4', '#d3d7df', '#ffffff']];
+const PORTRAIT = (() => {
+  const memo = new Map();
+  const graine = f => { let a = 7; for (const i of [0, 1, 2, 5, 6, 7]) a = (a * 31 + +f[i] + 1) >>> 0; a = Math.imul(a ^ a >>> 7, 2654435761) >>> 0; return () => { a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; };
+  const n = x => Math.round(x * 10) / 10;
+  function dessine(f) {
+    const t = k => tr(f, k), R = graine(f), rr = (a, b) => a + R() * (b - a), S = PEAU[t('p')], C = POIL[t('c')], k = t('k'), h = t('h'), b = t('b'), F = estFemme(f), vieux = t('c') === 4;
+    const bosse = rr(-2.5, 1.5), mach = F ? rr(-12, 3) : rr(-7, 13), cy = (F ? 195 : 200) + rr(-7, 7), jo = rr(-5, 5), ex = rr(.885, .985), ez = rr(.895, .95), ey = 121, ecart = 25 + rr(-1.5, 1.5);
+    const p = (d, c, x = '') => `<path d="${d}" fill="${c}" ${x}/>`, l = (d, c, w, x = '') => `<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" ${x}/>`, el = (x, y, a, e, c, o = '') => `<ellipse cx="${n(x)}" cy="${n(y)}" rx="${n(a)}" ry="${n(e)}" fill="${c}" ${o}/>`, mir = s => s + `<g transform="matrix(-1 0 0 1 200 0)">${s}</g>`;
+    const meche = (nb, fn, op = .75) => { let o = ''; const T = [[], [], [], []]; for (let i = 0; i < nb; i++) { const q = R(), c = q < .34 ? 0 : q < .6 ? 1 : q < .88 ? 2 : 3; T[c].push(fn(i / nb, R)); } T.forEach((a, c) => { if (a.length) o += l(a.join(''), C[c], [1.5, 1.6, 1.3, .9][c], `opacity="${[op * .8, op, op * .9, op][c]}"`); }); return o; };
+    const J = 46 + mach * .8, K = 20 + mach * .6, P = 52 + jo; // largeur mâchoire, menton, pommettes
+    const visage = `M100 42C${n(132 + bosse * 2)} 42 ${n(100 + P + 1)} 66 ${n(100 + P)} 104C${n(100 + P)} 132 ${n(100 + J + 1)} 146 ${n(100 + J - 4)} 164C${n(100 + J - 9)} 184 ${n(100 + K + 6)} ${n(cy)} 100 ${n(cy)}C${n(100 - K - 6)} ${n(cy)} ${n(100 - J + 9)} 184 ${n(100 - J + 4)} 164C${n(100 - J - 1)} 146 ${n(100 - P)} 132 ${n(100 - P)} 104C${n(100 - P - 1)} 66 ${n(68 + bosse * 2)} 42 100 42z`;
+    let o = '';
+    const defs = `<defs><linearGradient id="fo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#123c46"/><stop offset=".55" stop-color="#3b8a8b"/><stop offset="1" stop-color="#cfe6d2"/></linearGradient>
+<radialGradient id="pe" cx=".38" cy=".3" r=".85"><stop offset="0" stop-color="${S.h}"/><stop offset=".35" stop-color="${S.l}"/><stop offset=".72" stop-color="${S.b}"/><stop offset="1" stop-color="${S.s}"/></radialGradient>
+<linearGradient id="po" x1=".1" y1="0" x2=".7" y2="1"><stop offset="0" stop-color="${C[2]}"/><stop offset=".45" stop-color="${C[1]}"/><stop offset="1" stop-color="${C[0]}"/></linearGradient>
+<linearGradient id="ba" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${C[0]}"/><stop offset=".5" stop-color="${C[1]}"/><stop offset="1" stop-color="${C[0]}"/></linearGradient>
+<linearGradient id="ve" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8d4560"/><stop offset="1" stop-color="#3c1830"/></linearGradient>
+<radialGradient id="ir" cx=".5" cy=".62" r=".55"><stop offset="0" stop-color="${['#c98a4b', '#9ad8ff', '#b8e07a'][t('y')]}"/><stop offset=".62" stop-color="${['#7b4318', '#2f86dd', '#4a9a3a'][t('y')]}"/><stop offset="1" stop-color="${['#2d1406', '#0d3a7a', '#173f17'][t('y')]}"/></radialGradient>
+<filter id="f2" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2"/></filter><filter id="f4" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="4.5"/></filter><filter id="f8" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="9"/></filter><filter id="f1" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation=".9"/></filter>
+<clipPath id="cv"><path d="${visage}"/></clipPath></defs>`;
+    const ech = `<g transform="translate(${n(100 - 100 * ex)} ${n(209 - 212 * ez)}) scale(${ex.toFixed(3)} ${ez.toFixed(3)})">`; o += `<rect width="200" height="260" fill="url(#fo)"/>${ech}`;
+    /* --- cheveux derrière --- */
+    if (k === 1) {
+      o += p('M100 24C48 24 34 66 34 112 34 150 22 186 26 222 44 240 70 236 78 226L122 226C130 236 156 240 174 222 178 186 166 150 166 112 166 66 152 24 100 24z', 'url(#ba)');
+      o += meche(70, (u, r) => { const g = u < .5 ? -1 : 1, x = 30 + r() * 30, y = 100 + r() * 30; return `M${n(100 + g * (x + 12))} ${n(y)}c${n(g * 8)} ${n(30 + r() * 10)} ${n(-g * 4)} ${n(60)} ${n(g * (4 + r() * 8))} ${n(92 + r() * 16)}`; }, .7);
+    }
+    const boucle = (x, y, r) => { const a = R() * 6.28; return `<circle cx="${n(x)}" cy="${n(y)}" r="${n(r)}" fill="url(#po)"/>` + l(`M${n(x + r * .75 * Math.cos(a))} ${n(y + r * .75 * Math.sin(a))}A${n(r * .75)} ${n(r * .75)} 0 1 1 ${n(x + r * .75 * Math.cos(a + 4.6))} ${n(y + r * .75 * Math.sin(a + 4.6))}`, C[0], 1.6, 'opacity=".75"') + l(`M${n(x - r * .5)} ${n(y - r * .25)}q${n(r * .3)} ${n(-r * .5)} ${n(r * .8)} ${n(-r * .25)}`, C[3], 1.4, 'opacity=".75"') + l(`M${n(x - r * .25)} ${n(y + r * .2)}q${n(r * .25)} ${n(-r * .3)} ${n(r * .5)} 0`, C[2], 1.5, 'opacity=".9"'); };
+    if (k === 2) { const L = []; for (let i = 0; i < 26; i++) { const a = Math.PI * (.86 + i / 25 * 1.28), q = F ? 1.1 : 1; L.push([100 + 60 * q * Math.cos(a) + rr(-4, 4), 98 + 64 * Math.sin(a) + rr(-4, 4) + (F ? 6 : 0)]); } if (F) for (let i = 0; i < 12; i++) L.push([100 + (i % 2 ? 1 : -1) * rr(52, 66), rr(128, 176)]); o += L.map(c => boucle(c[0], c[1], rr(11, 15))).join(''); }
+    if (k === 4) { o += `<circle cx="100" cy="21" r="19" fill="url(#po)"/>` + meche(26, (u, r) => { const a = u * 6.28, q = 17; return `M${n(100 + q * Math.cos(a))} ${n(21 + q * Math.sin(a))}Q${n(100 + 12 * Math.cos(a + 1))} ${n(21 + 12 * Math.sin(a + 1))} ${n(100 + 5 * Math.cos(a + 2))} ${n(21 + 5 * Math.sin(a + 2))}`; }); }
+    /* --- cou, col --- */
+    o += `</g><clipPath id="cc"><path d="M73 160L71 226H129L127 160z"/></clipPath>` + p('M73 160L71 226 129 226 127 160z', S.b) + `<g clip-path="url(#cc)"><g filter="url(#f4)">${p('M62 160V200Q100 222 138 200V160z', S.d, 'opacity=".7"')}</g></g>`;
+    o += p('M-4 262C0 236 34 224 66 216L134 216C166 224 200 236 204 262z', 'url(#ve)') + p('M67 209Q100 222 133 209L136 226Q100 240 64 226z', '#6d2f4a') + l('M67 210Q100 223 133 210', '#a85f7b', 1.6) + l('M76 217l-1 10M86 219.500l-.5 10M100 221v10M114 219.500l.5 10M124 217l1 10', '#4a1c33', 1.6, 'opacity=".8"') + `<g filter="url(#f4)">${p('M110 232Q160 226 204 262L120 262z', '#200a1a', 'opacity=".45"')}</g>`;
+    o += ech;
+    /* --- oreilles --- */
+    const ox = 100 - P, or = p(`M${n(ox + 5)} 112C${n(ox - 6)} 100 ${n(ox - 15)} 108 ${n(ox - 12)} 124 ${n(ox - 10)} 138 ${n(ox - 4)} 150 ${n(ox + 6)} 146z`, 'url(#pe)') + l(`M${n(ox + 1)} 114C${n(ox - 7)} 110 ${n(ox - 9)} 118 ${n(ox - 7)} 126 ${n(ox - 6)} 133 ${n(ox - 3)} 138 ${n(ox + 1)} 138`, S.s, 2.2) + l(`M${n(ox + 2)} 121q-5 2 -1 9`, S.d, 1.8, 'opacity=".7"');
+    o += mir(or);
+    /* --- tête et modelé --- */
+    o += p(visage, 'url(#pe)') + `<g clip-path="url(#cv)">`;
+    o += `<g filter="url(#f8)">${p('M168 40L168 210 100 214Q146 186 142 132 140 80 126 44z', S.s, 'opacity=".62"')}${p('M34 120Q46 176 88 206L30 214z', S.s, 'opacity=".4"')}</g>`;
+    o += `<g filter="url(#f4)">${mir(p(`M${n(100 - P)} 136Q66 150 78 176 62 172 52 156z`, S.s, 'opacity=".38"'))}${mir(el(100 - ecart, ey - 9, 17, 9, S.s, 'opacity=".42"'))}${el(100, cy - 4, 24, 5, S.s, 'opacity=".55"')}${el(100, 183, 13, 3, S.s, 'opacity=".55"')}</g>`;
+    o += `<g filter="url(#f8)">${mir(el(69, 147, 13, 9, S.r, `opacity="${t('j') ? 0 : .26}"`))}${el(100, 148, 9, 6, S.r, 'opacity=".22"')}</g>`;
+    if (t('j')) o += `<g filter="url(#f4)">${mir(el(66, 149, 14, 11.5, t('p') > 1 ? '#d2362b' : '#f0463f', `opacity="${[.72, .7, .74, .85][t('p')]}"`))}</g>`;
+    o += `<g filter="url(#f4)">${el(84, 66, 24, 11, '#fff', `opacity="${[.5, .42, .32, .26][t('p')]}"`)}${el(66, 134, 10, 5, '#fff', `opacity="${t('j') ? .12 : [.4, .32, .25, .2][t('p')]}" transform="rotate(-18 66 134)"`)}${el(97, cy - 14, 9, 5, '#fff', `opacity="${[.38, .3, .22, .18][t('p')]}"`)}</g>`;
+    if (vieux) o += `<g opacity=".5">${l('M72 76q28-7 56 0M76 85q24-6 48 0', S.s, 1.7)}${mir(l('M58 126l-7-3M58 130l-7 1M59 134l-6 4', S.s, 1.5))}</g>`;
+    if (!F || vieux) o += `<g filter="url(#f1)" opacity="${vieux ? .75 : .42}">${mir(l('M85 152Q76 160 74 171', S.s, 2.6))}</g>`;
+    if (!F && !b) o += `<g filter="url(#f8)">${p(`M52 158Q62 ${n(cy)} 100 ${n(cy)}T148 158Q136 180 100 176 64 180 52 158z`, t('c') === 4 || t('c') === 2 ? S.s : '#3a3340', `opacity="${t('p') > 1 ? .2 : .2}"`)}</g>`;
+    o += '</g>';
+    /* --- barbe --- */
+    if (b === 1) {
+      const B = `M${n(100 - P + 1)} 118C${n(100 - P + 1)} 150 ${n(100 - J - 1)} 176 ${n(100 - J + 10)} 192 ${n(100 - 22)} ${n(cy + 15)} ${n(122)} ${n(cy + 15)} ${n(100 + J - 10)} 192 ${n(100 + J + 1)} 176 ${n(100 + P - 1)} 150 ${n(100 + P - 1)} 118C${n(100 + P - 7)} 140 139 154 128 160 124 186 112 185 100 185S76 186 72 160C61 154 ${n(100 - P + 7)} 140 ${n(100 - P + 1)} 118z`;
+      o += `<g filter="url(#f2)">${p(B, C[0], 'opacity=".55"')}</g>` + p(B, 'url(#ba)') + meche(150, (u, r) => { const a = Math.PI * (.04 + .92 * u), x = Math.cos(a), y = Math.sin(a), q = .8 + r() * .2, X = 100 + x * (P - 5) * q, Y = 136 + y * (cy - 136 + 5) * q - (1 - y) * 8 * r(); if (y > .35 && Y < 186 && Math.abs(X - 100) < 26) return `M${n(100 + x * 32)} ${n(190)}q${n(x * 3)} 5 ${n(x)} 10`; return `M${n(X)} ${n(Y)}q${n(x * 3 + r() * 2 - 1)} ${n(5 + y * 3)} ${n(-x * 2)} ${n(10 + y * 4)}`; }, .85);
+    }
+    /* --- nez --- */
+    if (t('n')) o += `<g filter="url(#f2)">${p('M92 108Q90 132 78 144 84 160 100 160 118 160 124 146 112 132 108 108z', S.s, 'opacity=".3"')}</g>` + p('M93 118C92 130 84 136 79 143 75 152 82 158 89 156 94 162 106 162 111 156 118 158 125 152 121 143 116 136 108 130 107 118z', 'url(#pe)') + `<g filter="url(#f2)">${el(112, 150, 8, 7, S.s, 'opacity=".55"')}${el(99, 149, 12, 9, S.r, 'opacity=".42"')}${el(95, 143, 5, 6, '#fff', `opacity="${[.85, .7, .55, .45][t('p')]}"`)}${p('M96 104h6l2 32h-9z', '#fff', `opacity="${[.45, .35, .25, .2][t('p')]}"`)}</g>` + mir(el(89, 155, 4.6, 2.7, S.d, 'transform="rotate(-14 89 155)"') + l('M79 144Q75 152 81 156', S.s, 2)) + l('M92 159Q100 163.500 108 159', S.d, 1.5, 'opacity=".6"');
+    else o += `<g filter="url(#f2)">${p('M107 112Q108 134 114 144 110 152 101 152 106 130 102 112z', S.s, 'opacity=".55"')}${p('M97 106h5l1 34h-7z', '#fff', `opacity="${[.5, .4, .3, .22][t('p')]}"`)}${el(99, 144, 4.5, 3.5, '#fff', `opacity="${[.6, .5, .38, .3][t('p')]}"`)}${el(100, 154.500, 11, 2.5, S.s, 'opacity=".5"')}</g>` + mir(el(94.5, 150, 2.9, 1.6, S.d, 'transform="rotate(-16 94.500 150)"') + l('M90 144Q86.500 149 90.500 151.500', S.s, 1.7));
+    /* --- bouche --- */
+    const m = t('m'), L1 = F ? '#c23a4c' : S.lv, L0 = F ? '#8a1f33' : S.d, L2 = F ? '#f08a90' : S.r, my = 169;
+    o += `<g filter="url(#f2)">${el(100, my + 11, 15, 3, S.s, 'opacity=".5"')}</g>`;
+    if (m === 0) o += p(`M78 ${my - 2}Q88 ${my - 5.5} 95 ${my - 6}L100 ${my - 4} 105 ${my - 6}Q112 ${my - 5.5} 122 ${my - 2} 112 ${my + 9.5} 100 ${my + 9.5} 88 ${my + 9.5} 78 ${my - 2}z`, L1) + `<g filter="url(#f1)">${el(98, my + 5, 9, 2.2, L2, 'opacity=".95"')}${el(95, my + 4.5, 4, 1, '#fff', 'opacity=".55"')}</g>` + l(`M76 ${my - 4}Q86 ${my + 3} 100 ${my + 2.500}T124 ${my - 4}`, L0, 2.2);
+    if (m === 2) o += p(`M81 ${my + 7}Q90 ${my - 4} 96 ${my - 4}L100 ${my - 2.500} 104 ${my - 4}Q110 ${my - 4} 119 ${my + 7} 110 ${my + 9.500} 100 ${my + 9.500} 90 ${my + 9.500} 81 ${my + 7}z`, L1) + `<g filter="url(#f1)">${el(98, my + 6, 8, 2, L2, 'opacity=".9"')}</g>` + l(`M78 ${my + 9}Q88 ${my + .5} 100 ${my + .5}T122 ${my + 9}`, L0, 2.3) + `<g filter="url(#f1)">${mir(l(`M77 ${my + 8}l-3 5`, S.s, 2.2))}</g>`;
+    if (m === 1 || m === 3) {
+      const bo = `M76 ${my - 6}Q100 ${my - 1} 124 ${my - 6} 119 ${my + 14} 100 ${my + 15} 81 ${my + 14} 76 ${my - 6}z`;
+      o += p(`M72 ${my - 7.5}Q88 ${my - 9} 95 ${my - 9.5}L100 ${my - 7.5} 105 ${my - 9.5}Q112 ${my - 9} 128 ${my - 7.5} 122 ${my + 19} 100 ${my + 19.5} 78 ${my + 19} 72 ${my - 7.5}z`, L1) + `<g filter="url(#f1)">${el(97, my + 17, 10, 1.6, L2)}</g>` + p(bo, '#3d0a12') + `<clipPath id="cb"><path d="${bo}"/></clipPath><g clip-path="url(#cb)">${el(100, my + 15, 13, 6.5, '#c9515a')}${p(`M76 ${my - 7}H124V${my + 1}Q100 ${my + 6.5} 76 ${my + 1}z`, '#fffdf4')}${l(`M84 ${my - 6}v8M91.500 ${my - 6}v9.500M100 ${my - 6}v10M108.500 ${my - 6}v9.500M116 ${my - 6}v8`, '#c9bfae', .8)}${m === 3 ? p(`M100.500 ${my - 7}h8.500v15h-8.500z`, '#3d0a12') : ''}${p(`M76 ${my - 7}Q100 ${my - 1} 124 ${my - 7}V${my - 10}H76z`, '#000', 'opacity=".25" filter="url(#f1)"')}</g>` + `<g filter="url(#f1)">${mir(l(`M70 ${my - 10}q-4 4 -2 10`, S.s, 2.4))}</g>`;
+    }
+    /* --- moustache --- */
+    if (b === 2) { const M = 'M100 157C92 152 82 155 76 162 70 169 61 169 56 163 57 176 68 181 78 178 88 176 96 170 100 165 104 170 112 176 122 178 132 181 143 176 144 163 139 169 130 169 124 162 118 155 108 152 100 157z'; o += `<g filter="url(#f2)">${p(M, S.d, 'opacity=".5" transform="translate(1 3)"')}</g>` + p(M, 'url(#po)') + meche(64, (u, r) => { const g = u < .5 ? -1 : 1, x = r() * 34, y = 159 + x * .28 + r() * 7 - (x > 24 ? (x - 24) * .3 : 0); return `M${n(100 + g * (x + 1))} ${n(y)}q${n(g * 5)} ${n(3)} ${n(g * 10)} ${n(x > 22 ? 0 : 4)}`; }, .9); }
+    /* --- taches, grain --- */
+    if (t('r')) { const q = ['#b5602f', '#8f4420', '#5a280f', '#2c1206'][t('p')]; let z = ''; for (let i = 0; i < 46; i++) { const g = i % 2 ? 1 : -1, x = 100 + g * (9 + R() * 34), y = 139 + R() * 17 - (Math.abs(x - 100) < 14 ? 8 : 0); z += `<circle cx="${n(x)}" cy="${n(y)}" r="${n(.9 + R() * 1.2)}"/>`; } o += `<g fill="${q}" opacity=".85">${z}</g>`; }
+    if (t('g')) o += `<circle cx="131" cy="158" r="4" fill="${t('p') > 1 ? '#120603' : '#3b1a10'}"/><circle cx="129.800" cy="156.600" r="1.1" fill="#fff" opacity=".45"/>`;
+    /* --- yeux --- */
+    const oeil = (x, g) => {
+      const W = F ? 15.5 : 14.5, H1 = F ? 9.5 : 8, H2 = 6.3, forme = `M${n(x - W)} ${ey + 1}Q${n(x - W * .45)} ${ey - H1} ${n(x + 1)} ${ey - H1}T${n(x + W)} ${ey + 1}Q${n(x + W * .4)} ${ey + H2} ${x} ${ey + H2}T${n(x - W)} ${ey + 1}z`, id = 'o' + (g > 0 ? 'd' : 'g');
+      let s = `<g filter="url(#f2)">${el(x, ey, W + 3, 11, S.s, 'opacity=".38"')}</g><clipPath id="${id}"><path d="${forme}"/></clipPath>` + p(forme, '#fdf8f0') + `<g clip-path="url(#${id})">${el(x + g * W * .9, ey + 1, 4, 4, S.r, 'opacity=".35" filter="url(#f1)"')}<circle cx="${n(x)}" cy="${ey - .5}" r="7.700" fill="url(#ir)"/><circle cx="${n(x)}" cy="${ey - .5}" r="7.700" fill="none" stroke="#000" stroke-opacity=".45" stroke-width="1"/><circle cx="${n(x)}" cy="${ey - .5}" r="3.300" fill="#070408"/>${p(`M${n(x - W - 2)} ${ey - 12}H${n(x + W + 2)}V${ey - 4}Q${n(x)} ${ey - 8} ${n(x - W - 2)} ${ey - 1}z`, '#2a1208', 'opacity=".4" filter="url(#f1)"')}</g><circle cx="${n(x - 2.6)}" cy="${ey - 3.6}" r="2" fill="#fff"/><circle cx="${n(x + 2.5)}" cy="${ey + 2}" r=".9" fill="#fff" opacity=".7"/>`;
+      s += l(`M${n(x - W)} ${ey + 1}Q${n(x - W * .45)} ${ey - H1} ${n(x + 1)} ${ey - H1}T${n(x + W)} ${ey + 1}`, '#1a0c08', F ? 2.9 : 2) + l(`M${n(x - W + 2)} ${ey - 5.5}Q${n(x - W * .4)} ${ey - H1 - 5} ${n(x + 1)} ${ey - H1 - 4.6}T${n(x + W - 1)} ${ey - 4}`, S.s, 1.7) + l(`M${n(x - W + 3)} ${ey + 3.6}Q${n(x)} ${ey + H2 + 1.6} ${n(x + W - 3)} ${ey + 3.6}`, S.s, 1.3);
+      if (F) s += l([0, 1, 2, 3].map(i => `M${n(x + g * (W - i * 3.6))} ${n(ey - .5 - i * 2.4)}l${n(g * (5 - i))} ${n(-4 - i * .8)}`).join(''), '#1a0c08', 1.5); else s += `<g filter="url(#f1)">${l(`M${n(x - 9)} ${ey + 10.5}Q${n(x)} ${ey + 14} ${n(x + 10)} ${ey + 9.5}`, S.s, 1.8, `opacity="${vieux ? .8 : .45}"`)}</g>`;
+      return s;
+    };
+    o += oeil(n(100 - ecart), -1) + oeil(n(100 + ecart), 1);
+    /* --- sourcils --- */
+    const gros = t('s'), SC = C, sy = ey - (F ? 20 : 17.5);
+    const sourcil = g => { const x = 100 + g * ecart, E = gros ? 6.6 : F ? 1.9 : 2.7, a = m === 2 ? -3.5 : 0; let s = p(`M${n(x - g * 16)} ${n(sy + 2.5 + a)}Q${n(x)} ${n(sy - 5 - E * .5)} ${n(x + g * 18)} ${n(sy + 2)}Q${n(x + g * 4)} ${n(sy - 2 + E * .8)} ${n(x - g * 16)} ${n(sy + 3 + E + a)}z`, t('c') === 4 ? SC[1] : SC[t('c') === 0 ? 0 : 1]); const z = []; for (let i = 0; i < (gros ? 30 : 15); i++) { const u = R(); z.push(`M${n(x - g * (15 - u * 31))} ${n(sy + 4 + a * (1 - u) - Math.sin(u * 3.1) * 5 + R() * E * .9)}l${n(g * 4)} ${n(-3 + u * 4)}`); } return s + l(z.join(''), SC[0], 1.1, 'opacity=".7"') + l(z.slice(0, gros ? 12 : 5).join(''), SC[3], .9, `opacity="${t('c') === 0 ? .35 : .7}" transform="translate(${g} -1)"`); };
+    o += sourcil(-1) + sourcil(1);
+    /* --- cheveux devant --- */
+    const ombre = d => `<g clip-path="url(#cv)"><g filter="url(#f4)">${p(d, S.d, 'opacity=".55" transform="translate(2 6)"')}</g></g>`;
+    if (k === 0) { const d = F ? 'M46 128C36 64 62 24 104 24 150 24 166 66 154 128 153 104 148 90 138 80 118 88 90 82 74 64 64 78 50 92 46 128z' : 'M47 122C38 64 62 25 104 25 150 25 163 66 153 122 151 100 147 88 141 78 120 82 92 78 74 60 64 74 52 88 47 122z'; o += ombre(d) + p(d, 'url(#po)') + meche(90, (u, r) => u < .72 ? (() => { const a = r(); return `M${n(74 + r() * 8)} ${n(62 - a * 32)}C${n(92 + a * 8)} ${n(60 - a * 40)} ${n(124 + a * 8)} ${n(72 - a * 42)} ${n(140 + a * 11)} ${n(78 + r() * 14 - a * 4)}`; })() : `M${n(76 + r() * 4)} ${n(36 + r() * 24)}C${n(62)} ${n(50 + r() * 14)} ${n(50 + r() * 4)} ${n(70)} ${n(47 + r() * 4)} ${n(98 + r() * 16)}`, .8) + `<g filter="url(#f2)">${l('M84 46Q112 38 138 60', C[3], 4, 'opacity=".5"')}</g>`; }
+    if (k === 1) { const d = 'M102 26C60 24 36 62 38 112 40 146 30 176 28 206 42 216 58 212 64 200 54 168 50 138 58 112 64 88 86 72 102 46 116 72 138 88 143 112 150 138 146 168 136 200 142 212 158 216 172 206 170 176 160 146 162 112 164 62 142 26 102 26z'; o += ombre(d) + p(d, 'url(#po)') + meche(110, (u, r) => { const g = u < .5 ? -1 : 1, a = r(); return `M${n(101 + g * 2)} ${n(28 + a * 18)}C${n(101 + g * (30 + 12 * (1 - a)))} ${n(40 + a * 26)} ${n(101 + g * (46 + 14 * (1 - a)))} ${n(80 + a * 16)} ${n(101 + g * (46 + 14 * (1 - a)))} ${n(116 + r() * 10)}S${n(101 + g * (46 + 20 * (1 - a)))} ${n(170)} ${n(101 + g * (42 + 28 * (1 - a)))} ${n(196 + r() * 12)}`; }, .8) + `<g filter="url(#f2)">${l('M58 74Q72 50 92 42', C[3], 5, 'opacity=".55"')}${l('M116 44Q138 56 148 80', C[3], 3, 'opacity=".35"')}</g>`; }
+    if (k === 2) { const L = []; for (let i = 0; i < 15; i++) { const a = Math.PI * (1.03 + i / 14 * .94); L.push([100 + 49 * Math.cos(a) + rr(-2, 2), 90 + 50 * Math.sin(a) + rr(-3, 3)]); } for (let i = 0; i < 9; i++) { const a = Math.PI * (1.1 + i / 8 * .8); L.push([100 + 33 * Math.cos(a), 78 + 42 * Math.sin(a)]); } o += ombre('M46 104Q54 74 100 64 146 74 154 104L154 60 100 30 46 60z') + L.map(c => boucle(c[0], c[1], rr(10, 13.5))).join(''); }
+    if (k === 3) o += `<g filter="url(#f2)">${l('M70 62Q82 48 102 47', '#fff', 6, `opacity="${[.75, .65, .5, .42][t('p')]}"`)}</g>`;
+    if (k === 4) { const d = 'M47 116C40 64 62 27 100 27S160 64 153 116C149 88 130 62 100 60 70 62 51 88 47 116z'; o += ombre(d) + p(d, 'url(#po)') + meche(100, (u, r) => { const a = Math.PI * (1.02 + .96 * u), q = .97 + r() * .06; return `M${n(100 + 52 * q * Math.cos(a))} ${n(108 + 50 * Math.sin(a) + (r() * 6))}Q${n(100 + 44 * Math.cos(a))} ${n(70 + 36 * Math.sin(a))} ${n(100 + 12 * Math.cos(a))} ${n(30 + r() * 5)}`; }, .8) + `<g filter="url(#f2)">${l('M64 72Q72 48 92 40', C[3], 5, 'opacity=".55"')}</g>` + l('M86 34q14 7 28 0', '#c33d57', 5); }
+    if (k === 5) { const T = []; for (let i = 0; i < 19; i++) { const a = Math.PI * (1.0 + i / 18), x = 100 + 50 * Math.cos(a), y = 92 + 50 * Math.sin(a); T.push([x, y, a + rr(-.16, .16), rr(21, 33)]); } for (let i = 0; i < 10; i++) { const a = Math.PI * (1.12 + i / 9 * .76); T.push([100 + 42 * Math.cos(a), 88 + 36 * Math.sin(a), a + rr(-.3, .3), rr(20, 30)]); } const d = 'M47 118C42 70 62 36 100 36S158 70 153 118Q148 92 138 80 L128 84 120 74 110 82 100 72 90 82 80 73 72 84 62 80Q52 92 47 118z'; o += ombre(d) + p(d, 'url(#po)') + T.map(([x, y, a, L]) => { const X = x + L * Math.cos(a), Y = y + L * Math.sin(a), u = -Math.sin(a) * 9, v = Math.cos(a) * 9; return p(`M${n(x + u)} ${n(y + v)}Q${n((x + X) / 2 + u * .8)} ${n((y + Y) / 2 + v * .8)} ${n(X)} ${n(Y)}Q${n((x + X) / 2 - u * .5)} ${n((y + Y) / 2 - v * .5)} ${n(x - u)} ${n(y - v)}z`, 'url(#po)') + l(`M${n(x)} ${n(y)}L${n(X)} ${n(Y)}M${n(x - u * .5)} ${n(y - v * .5)}L${n(X)} ${n(Y)}`, C[0], 1, 'opacity=".55"') + l(`M${n(x + u * .5)} ${n(y + v * .5)}L${n(X)} ${n(Y)}`, C[3], 1, 'opacity=".6"'); }).join('') + meche(50, (u, r) => { const a = Math.PI * (1.02 + .96 * u); return `M${n(100 + 50 * Math.cos(a))} ${n(108 + 42 * Math.sin(a) + r() * 8)}l${n(12 * Math.cos(a) + r() * 4 - 2)} ${n(20 * Math.sin(a))}`; }, .8); }
+    /* --- lunettes --- */
+    const gx = n(ecart), lun = t('l');
+    if (lun === 1) { const q = mir(`<circle cx="${100 - gx}" cy="${ey}" r="19.500"/>`); o += `<g filter="url(#f1)" fill="none" stroke="${S.d}" stroke-width="3" opacity=".4" transform="translate(1.500 3)">${q}</g><g fill="#eaf6ff" fill-opacity=".07" stroke="#26221d" stroke-width="4.200">${q}</g><g fill="none" stroke="#c9a24a" stroke-width="1.600">${q}</g>` + l(`M${n(100 - gx + 19)} ${ey - 3}Q100 ${ey - 9} ${n(100 + gx - 19)} ${ey - 3}`, '#26221d', 4) + mir(l(`M${n(100 - gx - 19)} ${ey - 3}L${n(100 - P - 3)} ${ey - 6}`, '#26221d', 3.6)) + `<g opacity=".55">${l(`M${n(100 - gx - 10)} ${ey - 8}l9-7M${n(100 + gx - 10)} ${ey - 8}l9-7`, '#fff', 3)}</g>`; }
+    if (lun === 2) { const q = mir(`<rect x="${n(100 - gx - 21)}" y="${ey - 15}" width="40" height="31" rx="7"/>`); o += `<g filter="url(#f1)" fill="none" stroke="${S.d}" stroke-width="5" opacity=".4" transform="translate(1.500 3.500)">${q}</g><g fill="#fff3f5" fill-opacity=".06" stroke="#a5182f" stroke-width="6">${q}</g><g fill="none" stroke="#ef5d70" stroke-width="1.500" transform="translate(-.5 -1.200)">${q}</g>` + l(`M${n(100 - gx + 20)} ${ey - 5}Q100 ${ey - 9} ${n(100 + gx - 20)} ${ey - 5}`, '#a5182f', 5.5) + mir(l(`M${n(100 - gx - 21)} ${ey - 7}L${n(100 - P - 3)} ${ey - 8}`, '#a5182f', 5)) + `<g opacity=".5">${l(`M${n(100 - gx - 14)} ${ey - 3}l9-8M${n(100 + gx - 12)} ${ey - 3}l9-8`, '#fff', 3)}</g>`; }
+    /* --- chapeaux --- */
+    const ombreH = d => `<g clip-path="url(#cv)"><g filter="url(#f4)">${p(d, '#150805', 'opacity=".6"')}</g></g>`;
+    if (h === 1) o += ombreH('M46 78Q100 66 156 78L156 98Q100 84 46 96z') + `<linearGradient id="h1" x1=".1" y1="0" x2=".9" y2="1"><stop offset="0" stop-color="#6fb0f2"/><stop offset=".45" stop-color="#2b6cc4"/><stop offset="1" stop-color="#123a78"/></linearGradient>` + p('M42 84C36 40 62 10 102 10S164 40 158 84Q100 66 42 84z', 'url(#h1)') + l('M100 11Q84 38 82 73M102 11Q122 36 124 74M100 11Q58 30 50 80', '#0f2f63', 1.4, 'opacity=".6"') + `<g filter="url(#f2)">${l('M66 36Q80 20 98 18', '#d6ecff', 6, 'opacity=".55"')}</g>` + p('M74 74C100 62 150 66 188 90 192 97 184 101 176 98 142 84 108 82 76 86 70 84 70 77 74 74z', '#143f83') + l('M78 76C104 66 148 70 184 92', '#5d9be6', 2.2) + `<circle cx="101" cy="10.500" r="4" fill="#143f83"/>`;
+    if (h === 2) { let c = ''; for (let i = 0; i < 15; i++) c += `M${n(46 + i * 7.8)} ${n(66 + Math.abs(i - 7) * .9)}v22`; let m2 = ''; for (let i = 0; i < 9; i++) { const u = (i - 4) / 4; m2 += `M${n(100 + u * 12)} 20Q${n(100 + u * 44)} 32 ${n(100 + u * 54)} 68`; } o += ombreH('M46 82L156 82 156 102Q100 92 46 102z') + `<linearGradient id="h2" x1=".1" y1="0" x2=".9" y2="1"><stop offset="0" stop-color="#f27a76"/><stop offset=".45" stop-color="#c62f3d"/><stop offset="1" stop-color="#6b0f22"/></linearGradient>` + p('M42 76C40 36 66 14 100 14S160 36 158 76z', 'url(#h2)') + l(m2, '#7d1426', 2.4, 'opacity=".55"') + l(m2, '#ff9d95', 1, 'opacity=".5" transform="translate(-2.500 0)"') + p('M40 70Q100 58 160 70 164 80 160 91 100 79 40 91 36 80 40 70z', '#f3e9dc') + l(c, '#b9a792', 2.6) + l('M42 72Q100 60 158 72', '#fff', 1.6, 'opacity=".8"') + meche2(R, 100, 11, 13); }
+    if (h === 3) o += ombreH('M40 80Q100 96 160 80L156 104Q100 110 46 104z') + `<linearGradient id="h3" x1=".1" y1="0" x2=".9" y2=".9"><stop offset="0" stop-color="#8fae6c"/><stop offset=".45" stop-color="#4d7a3c"/><stop offset="1" stop-color="#1f3d1c"/></linearGradient>` + p('M56 76C54 40 62 12 78 10 90 8 94 16 102 16S118 8 126 11C140 16 146 44 144 76z', 'url(#h3)') + `<g filter="url(#f2)">${l('M100 18Q98 34 102 48', '#17310f', 5, 'opacity=".55"')}${l('M70 56Q68 30 78 18', '#d6e8b8', 6, 'opacity=".5"')}</g>` + p('M55 60Q100 72 145 60L146 77Q100 88 54 77z', '#c98a25') + l('M56 62Q100 74 144 62', '#f4cd78', 1.6) + p('M22 78C40 66 50 72 56 74 84 84 116 84 144 74 150 72 160 66 178 78 168 94 136 97 100 97S32 94 22 78z', 'url(#h3)') + l('M24 78C40 69 50 74 56 76 84 86 116 86 144 76 150 74 160 69 176 78', '#b9d394', 1.6, 'opacity=".8"');
+    /* --- boucles d'oreilles --- */
+    if (t('o')) o += mir(`<g filter="url(#f1)"><circle cx="${n(ox - 2)}" cy="160" r="8.500" fill="none" stroke="#2a1405" stroke-width="3.500" opacity=".45"/></g><circle cx="${n(ox - 4)}" cy="158" r="8.500" fill="none" stroke="#a86a08" stroke-width="4"/><circle cx="${n(ox - 4)}" cy="158" r="8.500" fill="none" stroke="#ffd34d" stroke-width="2.300"/><path d="M${n(ox - 10.5)} 153a8.500 8.500 0 0 1 5-3.800" fill="none" stroke="#fffbe0" stroke-width="2" stroke-linecap="round"/>`);
+    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="10 0 180 222" width="540" height="666">${defs}${o}</g></svg>`.replace(/(\.\d)00/g, '$1');
+  }
+  const meche2 = (R, x, y, r) => { let a = '', b = '', c = ''; for (let i = 0; i < 90; i++) { const t = R() * 6.28, q = r * (.35 + R() * .7), d = `M${n(x + q * .5 * Math.cos(t))} ${n(y + q * .5 * Math.sin(t))}L${n(x + q * Math.cos(t))} ${n(y + q * Math.sin(t))}`; if (i % 3 === 0) a += d; else if (i % 3 === 1) b += d; else c += d; } return `<circle cx="${x}" cy="${y}" r="${r * .85}" fill="#d9c8b2"/><g fill="none" stroke-linecap="round" stroke-width="2"><path d="${a}" stroke="#b39c80"/><path d="${b}" stroke="#f3e9dc"/><path d="${c}" stroke="#fffaf0"/></g>`; };
+  return f => { let u = memo.get(f); if (!u) { if (memo.size > 160) memo.clear(); u = 'data:image/svg+xml,' + encodeURIComponent(dessine(f)); memo.set(f, u); } return u; };
+})();
+/* --- chaque portrait est peint une seule fois, puis recopié : le jeu reste fluide --- */
+const Toile = {
+  L: 264, H: 326, c: new Map(), file: [], n: 0,
+  demande(f) { if (this.c.has(f)) return; if (this.c.size > 160) this.c.clear(); this.c.set(f, null); this.file.push(f); this.suite(); },
+  suite() {
+    if (this.n >= 2 || !this.file.length) return; this.n++; const f = this.file.shift(), im = new Image(), fin = () => { this.n--; setTimeout(() => this.suite(), 0); };
+    im.onload = () => { try { const c = document.createElement('canvas'); c.width = this.L; c.height = this.H; c.getContext('2d').drawImage(im, 0, 0, this.L, this.H); this.c.set(f, c); this.peint(); } catch (e) { } fin(); }; im.onerror = fin; im.src = PORTRAIT(f); this.suite();
+  },
+  peint(r) { (r || document).querySelectorAll('canvas[data-vis]').forEach(e => { if (e.fait) return; const f = e.dataset.vis, c = this.c.get(f); if (!c) return this.demande(f); e.fait = true; e.getContext('2d').drawImage(c, 0, 0); e.classList.add('ok'); }); },
 };
-if (typeof module !== 'undefined') module.exports = { grilleVisages, QTOUT, QUESTIONS, NIVEAUX, ecartV, VISAGE, tr };
+const VISAGE = f => `<canvas class="visage" data-vis="${String(f).replace(/\D/g, '')}" width="264" height="326" aria-hidden="true"></canvas>`;
+if (typeof module !== 'undefined') module.exports = { PORTRAIT };
 
 /* ===== C'est qui ? : règles (tourne sur le téléphone du créateur) ===== */
 if (typeof module !== 'undefined') { Object.assign(globalThis, require('./visages.js')); globalThis.Game = require('./engine.js').Game; }
@@ -3088,7 +3181,7 @@ class Qui extends Game {
   }
   start(duo, premier) {
     const s = this.s; duo = duo || this.duo(); s.duel = duo.slice(); s.fin = null; s.night = s.day = 0; s.stepN = (s.stepN || 0) + 1;
-    s.q = { duo, grille: grilleVisages(s.cfg.niveau, this.rnd), secret: {}, bas: {}, tour: premier || this.pickOne(duo), etat: 'question', question: null, rep: null, hist: [], n: 0 };
+    s.q = { duo, grille: grilleVisages(s.cfg.niveau, this.rnd), secret: {}, bas: {}, tour: premier || this.pickOne(duo), etat: 'question', question: null, rep: null, hist: [], n: 0 }; s.q.noms = prenoms(s.q.grille, this.rnd);
     s.players.forEach(p => { p.alive = true; p.emote = null; p.faux = false; s.q.bas[p.id] = []; });
     if (s.cfg.secret === 'hasard') { duo.forEach(i => s.q.secret[i] = Math.floor(this.rnd() * s.q.grille.length)); this.debut(); }
     else { s.phase = 'choix'; s.step = null; }
@@ -3158,7 +3251,7 @@ class Qui extends Game {
       me: { name: me.name, notes: [], alive: true }, says: [], log: [], fin: s.fin || null, cartes: null, centre: null, ask: null, tally: null,
       players: s.players.map(p => ({ id: p.id, name: p.name, alive: true, online: p.online, bot: p.bot, peer: p.peer, av: p.av || null, pts: s.score[p.id] || 0, emote: p.emote ? { e: p.emote.e, id: p.emote.id } : undefined })),
       step: s.step ? { key: s.step.key, reste: Math.max(0, s.step.end - this.now()), dur: s.step.dur } : null,
-      q: salon || !q ? null : { grille: q.grille, secret: id in q.secret ? q.secret[id] : null, secrets: fin ? q.secret : null, essai: fin ? q.essai : null, bas: q.bas[id] || [], reste: Object.fromEntries(q.duo.map(i => [i, q.grille.length - (q.bas[i] || []).length])), prets: q.duo.filter(i => i in q.secret), tour: q.tour, etat: q.etat, question: q.question, rep: q.rep, hist: q.hist, n: q.n, joue: q.duo.includes(id), faux: !!me.faux },
+      q: salon || !q ? null : { grille: q.grille, noms: q.noms || [], secret: id in q.secret ? q.secret[id] : null, secrets: fin ? q.secret : null, essai: fin ? q.essai : null, bas: q.bas[id] || [], reste: Object.fromEntries(q.duo.map(i => [i, q.grille.length - (q.bas[i] || []).length])), prets: q.duo.filter(i => i in q.secret), tour: q.tour, etat: q.etat, question: q.question, rep: q.rep, hist: q.hist, n: q.n, joue: q.duo.includes(id), faux: !!me.faux },
       voix: { ...this.parleA(me), entend: s.players.filter(x => x !== me && !x.bot && this.parleA(x).a.includes(id)).map(x => x.id), espionne: false },
     };
   }
@@ -3231,6 +3324,7 @@ const Img = {
     if (this.src.has(av)) return; const im = new Image(); this.src.set(av, im); im.onload = () => { im.pret = true; this.peint(); }; im.src = data;
   },
   peint(racine) {
+    Toile.peint(racine);
     (racine || document).querySelectorAll('canvas[data-av]').forEach(c => {
       if (c.fait) return; const av = c.dataset.av; if (av.startsWith('d:') && !this.src.has(av)) this.apporte(av, Dessin[av.slice(2)]);
       const im = this.src.get(av); if (!im || !im.pret) return; c.fait = true; c.getContext('2d').drawImage(im, 0, 0, c.width, c.height); c.classList.add('ok');
@@ -3518,7 +3612,7 @@ const UI = {
       <div class="quisuis"><button id="mafen" data-ui="f:image" aria-label="Changer mon image">${this.fen({ name: n, av: Img.cle(Img.mienne()) }, 0, 'moyen')}<span>${Img.mienne() ? 'Changer' : 'Image'}</span></button><div><label for="nom">Ton prénom</label><input id="nom" maxlength="14" autocomplete="off" value="${H(n)}" placeholder="Prénom"></div></div>
       ${rep ? this.ui(`Reprendre la partie ${H(sv.s.code)}`, 'reprendre', 'fort') : ''}
       ${code && !rep ? this.ui(`Entrer dans la partie ${H(code)}`, 'rejoindre', 'fort') + this.ui('Autre choix', 'sanscode') : `
-      <h3>Créer une partie</h3><div class="jeux">${Object.keys(JEUX).map(j => `<button class="cj ${j}" data-ui="creer:${j}"><span class="fr">${j === 'qui' ? ['14010100000110', '01201010013001', '22210203010000'].map(VISAGE).join('') : ['voyante', 'loup', 'sorciere'].map(PORTRAITS).join('')}</span><b>${JEUX[j].n}</b><span>${JEUX[j].t}</span><small>${JEUX[j].j}</small></button>`).join('')}</div>
+      <h3>Créer une partie</h3><div class="jeux">${Object.keys(JEUX).map(j => `<button class="cj ${j}" data-ui="creer:${j}"><span class="fr">${j === 'qui' ? ['03101000001001', '04001200100000', '21200103010010'].map(VISAGE).join('') : ['voyante', 'loup', 'sorciere'].map(PORTRAITS).join('')}</span><b>${JEUX[j].n}</b><span>${JEUX[j].t}</span><small>${JEUX[j].j}</small></button>`).join('')}</div>
       <div class="ou"><span>ou</span></div>
       <label for="code">Code reçu</label><div class="ligne"><input id="code" maxlength="5" autocomplete="off" autocapitalize="characters" placeholder="5 lettres">${this.ui('Rejoindre', 'rejoindre')}</div>`}
       </div>`}
@@ -3741,18 +3835,18 @@ Object.assign(UI, {
     const cache = v.cfg.mode === 'piece';
     this.met('#tete', `<div class="barre"><b>C'est qui ?</b><span class="tps" id="tps"></span>${this.ui(h ? 'Meneur' : 'Options', 'f:meneurQ', 'petit')}</div><div class="jauge"><i id="jauge" ${v.step ? '' : 'style="transform:scaleX(0)"'}></i></div>
       <div class="duo">${v.duo.map(id => { const p = P(id), i = v.players.indexOf(p); return `<div class="dj ${!choix && q.tour === id ? 'on' : ''} ${p.online || p.bot ? '' : 'off'}" data-pid="${H(id)}">${this.fen(p, i)}<div><b>${H(p.name)}</b><span>${choix ? (q.prets.includes(id) ? 'prêt' : 'choisit…') : `${q.reste[id]} visage${q.reste[id] > 1 ? 's' : ''}`}</span></div></div>`; }).join('')}
-      ${q.secret != null ? `<div class="monv ${cache ? 'cache' : ''}" ${cache ? 'data-hold' : ''} aria-label="Ton visage secret"><div class="face">${VISAGE(q.grille[q.secret])}</div>${cache ? '<div class="dos">Appuie pour voir</div>' : ''}<small>Ton secret</small></div>` : ''}</div>`);
-    this.met('#corps', `<div class="tuiles n${q.grille.length}">${q.grille.map((f, i) => `<button class="tuile" data-ui="tu:${i}" aria-label="Visage ${i + 1}"><span class="dv">${VISAGE(f)}</span><span class="ds">?</span></button>`).join('')}</div>`);
+      ${q.secret != null ? `<div class="monv ${cache ? 'cache' : ''}" ${cache ? 'data-hold' : ''} aria-label="Ton visage secret"><div class="face">${VISAGE(q.grille[q.secret])}</div>${cache ? '<div class="dos">Appuie pour voir</div>' : ''}<small>${H(q.noms[q.secret] || 'Secret')}</small></div>` : ''}</div>`);
+    this.met('#corps', `<div class="tuiles n${q.grille.length}">${q.grille.map((f, i) => `<button class="tuile" data-ui="tu:${i}" aria-label="${H(q.noms[i] || 'Visage ' + (i + 1))}"><span class="dv">${VISAGE(f)}<em>${H(q.noms[i] || '')}</em></span><span class="ds">?</span></button>`).join('')}</div>`);
     const bas = new Set(q.bas), sel = this.selQ; document.querySelectorAll('.tuile').forEach((e, i) => { e.classList.toggle('bas', bas.has(i) && !choix); e.classList.toggle('sel', sel === i); });
     document.querySelector('.tuiles').classList.toggle('vise', this.dev || (choix && moi && q.secret == null));
     let t = '', x = '', b = ''; const A = (l, a, k, off) => this.bt(l, a, k, off), lab = q.question ? QTOUT[q.question][1] : '';
     if (choix) {
       if (!moi) { t = 'Ça se prépare'; x = 'Les deux joueurs choisissent leur visage secret.'; }
-      else if (q.secret == null) { t = 'Choisis ton visage secret'; x = sel == null ? 'Touche un visage. Garde le doigt dessus pour le voir en grand.' : 'L\'autre va devoir le trouver.'; b = A('C\'est celui-là', { t: 'secret', i: sel }, 'fort', sel == null) + A('Au hasard', { t: 'secret', i: this.hasardQ(cle, q.grille.length) }); }
+      else if (q.secret == null) { t = 'Choisis ton visage secret'; x = sel == null ? 'Touche un visage. Garde le doigt dessus pour le voir en grand.' : 'L\'autre va devoir le trouver.'; b = A(sel == null ? 'Je prends…' : `Je prends ${q.noms[sel] || 'ce visage'}`, { t: 'secret', i: sel }, 'fort', sel == null) + A('Au hasard', { t: 'secret', i: this.hasardQ(cle, q.grille.length) }); }
       else { t = 'Bien caché !'; x = `On attend ${H(adv.name)}.`; }
     } else if (!moi) { t = `Au tour de ${H(P(q.tour).name)}`; x = q.etat === 'retourne' ? `${lab ? `« ${H(lab)} » ` : ''}Réponse : ${q.rep}.` : lab ? `« ${H(lab)} »` : 'Tu peux retourner des visages pour chercher aussi.'; }
     else if (aMoi) {
-      if (this.dev) { t = 'Quel visage ?'; x = 'Touche celui que tu crois être le bon. Si tu te trompes, tu perds.'; b = A('Oui, c\'est lui', { t: 'devine', i: sel }, 'danger2', sel == null) + this.ui('Annuler', 'devnon'); }
+      if (this.dev) { t = 'Quel visage ?'; x = 'Touche celui que tu crois être le bon. Si tu te trompes, tu perds.'; b = A(sel == null ? 'C\'est…' : `C'est ${q.noms[sel] || 'ce visage'} !`, { t: 'devine', i: sel }, 'danger2', sel == null) + this.ui('Annuler', 'devnon'); }
       else if (q.etat === 'question') { t = 'Pose ta question'; x = adv.bot ? 'Le robot n\'entend pas : prends une question toute prête.' : `Demande à voix haute, ${H(adv.name)} te répond sur son téléphone.`; b = this.ui('Questions prêtes', 'f:questions', adv.bot ? 'fort' : '') + this.ui('Je devine', 'devoui', adv.bot ? '' : 'fort'); }
       else if (q.etat === 'reponse') { t = H(lab); x = `${H(adv.name)} regarde son visage…`; }
       else { t = `<em class="${q.rep}">${q.rep === 'oui' ? 'Oui' : 'Non'}</em>${lab ? ` <i>${H(lab)}</i>` : ''}`; x = 'Retourne les visages qui ne vont pas.'; b = A('J\'ai fini', { t: 'fini' }, 'fort'); }
@@ -3771,14 +3865,14 @@ Object.assign(UI, {
     this.met('#tete', `<div class="barre"><b>C'est qui ?</b>${this.ui('Quitter', 'quitter', 'petit')}</div>`);
     const rate = q.essai != null && q.essai !== q.secrets[f.gagnants[0]] && f.sous.includes('trompé');
     this.met('#corps', `<div class="titre"><h1>${q.joue ? (g ? 'Gagné !' : 'Perdu…') : H(f.titre)}</h1><p>${H(f.sous)}</p></div>
-      <section class="bloc"><h2>Les visages secrets</h2><div class="paire">${v.duo.map(id => `<figure>${q.secrets[id] != null ? VISAGE(q.grille[q.secrets[id]]) : ''}<figcaption>${H(P(id).name)}</figcaption></figure>`).join('')}${rate ? `<figure class="rate">${VISAGE(q.grille[q.essai])}<figcaption>mauvais choix</figcaption></figure>` : ''}</div></section>
+      <section class="bloc"><h2>Les visages secrets</h2><div class="paire">${v.duo.map(id => `<figure>${q.secrets[id] != null ? VISAGE(q.grille[q.secrets[id]]) : ''}<figcaption>${H(q.noms[q.secrets[id]] || '')}<small>choisi par ${H(P(id).name)}</small></figcaption></figure>`).join('')}${rate ? `<figure class="rate">${VISAGE(q.grille[q.essai])}<figcaption>${H(q.noms[q.essai] || '')}<small>mauvais choix</small></figcaption></figure>` : ''}</div></section>
       <section class="bloc"><h2>Scores</h2><ul class="gens">${v.players.map((p, i) => [p, i]).sort((a, b) => b[0].pts - a[0].pts).map(([p, i]) => `<li data-pid="${H(p.id)}">${this.fen(p, i)}<span>${H(p.name)}</span><b class="pts">${p.pts}</b></li>`).join('')}</ul></section>
       ${q.hist.length ? `<section class="bloc"><h2>Les questions</h2>${this.histoireQ(v)}</section>` : ''}`);
     this.met('#bas', `<div class="barre bas">${h ? `${this.hb('Revanche', { cmd: 'revanche' }, 'bt fort')}${v.suivant ? this.hb(`${H(P(f.gagnants[0]).name)} contre ${H(P(v.suivant).name)}`, { cmd: 'suivant' }) : ''}${this.hb('Salon', { cmd: 'rejouer' })}` : '<p>Le créateur peut relancer une manche.</p>'}</div>`);
   },
   histoireQ: v => v.q && v.q.hist.length ? `<ul class="tally">${v.q.hist.map(x => `<li><b>${H((v.players.find(p => p.id === x.de) || { name: '?' }).name)}</b> ${x.k ? H(QTOUT[x.k][1]) : '<i>question à voix haute</i>'} <em class="${x.r}">${x.r}</em></li>`).join('')}</ul>` : '<p class="aide">Aucune question pour l\'instant.</p>',
   feuilleQ(f, v) {
-    if (f === 'reglesQ') return ['Comment on joue', `<p>Chacun a un visage secret. Vous voyez tous les deux la même grille.</p><p>À ton tour, pose une question à voix haute : « Il a des lunettes ? ». L'autre répond par <b>Oui</b> ou <b>Non</b>.</p><p>Touche les visages qui ne vont pas : ils se retournent. Touche encore pour les relever, ou garde le doigt dessus pour voir en grand.</p><p>Quand tu es sûr, appuie sur <b>Je devine</b>. Bon visage, tu gagnes. Mauvais visage, tu perds.</p><p>Pas de micro, ou tu joues contre un robot ? Prends une question toute prête.</p>`];
+    if (f === 'reglesQ') return ['Comment on joue', `<p>Chacun a un visage secret. Vous voyez tous les deux la même grille.</p><p>À ton tour, pose une question à voix haute : « Il a des lunettes ? » ou « C'est une femme ? ». L'autre répond par <b>Oui</b> ou <b>Non</b>.</p><p>Touche les visages qui ne vont pas : ils se retournent. Touche encore pour les relever, ou garde le doigt dessus pour voir en grand.</p><p>Quand tu es sûr, appuie sur <b>Je devine</b>. Bon visage, tu gagnes. Mauvais visage, tu perds.</p><p>Pas de micro, ou tu joues contre un robot ? Prends une question toute prête.</p>`];
     if (!v || v.jeu !== 'qui') return null;
     if (f === 'questions' && v.q) return ['Questions prêtes', QUESTIONS.map(([t, l]) => { const L = l.filter(q => { const c = v.q.grille.filter(q[2]).length; return c && c < v.q.grille.length; }); return L.length ? `<h3>${t}</h3><div class="puces">${L.map(q => `<button class="${v.q.hist.some(x => x.de === v.moi && x.k === q[0]) ? 'deja' : ''}" data-act="${attr({ t: 'demande', k: q[0] })}">${H(q[1])}</button>`).join('')}</div>` : ''; }).join('')];
     if (f === 'histQ') return ['Questions posées', this.histoireQ(v)];
@@ -3799,7 +3893,7 @@ UI.touche = i => { // appui sur un visage
 };
 (() => { // garder le doigt : le visage en grand
   let t = 0; const fin = () => { clearTimeout(t); const z = $('#loupe'); if (z) z.remove(); };
-  document.addEventListener('pointerdown', e => { const u = e.target.closest('.tuile'); UI.long = false; if (!u) return; fin(); t = setTimeout(() => { const v = Net.vue; if (!v || !v.q) return; UI.long = true; const d = document.createElement('div'); d.id = 'loupe'; d.innerHTML = VISAGE(v.q.grille[+u.dataset.ui.slice(3)]); document.body.appendChild(d); }, 380); });
+  document.addEventListener('pointerdown', e => { const u = e.target.closest('.tuile'); UI.long = false; if (!u) return; fin(); t = setTimeout(() => { const v = Net.vue; if (!v || !v.q) return; UI.long = true; const d = document.createElement('div'); d.id = 'loupe'; const i = +u.dataset.ui.slice(3); d.innerHTML = `<img class="visage" alt="" src="${PORTRAIT(v.q.grille[i])}"><b>${H(v.q.noms[i] || '')}</b>`; document.body.appendChild(d); }, 380); });
   ['pointerup', 'pointercancel', 'blur'].forEach(k => window.addEventListener(k, fin));
   document.addEventListener('contextmenu', e => { if (e.target.closest('.tuile')) e.preventDefault(); });
 })();
