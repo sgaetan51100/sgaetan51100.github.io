@@ -2724,7 +2724,7 @@ class Game {
     s.phase = 'fin'; s.fin = f; s.step = null; this.say(`${f.titre} ! ${f.sous}`, f.camp === 'loups' ? 'hurle' : 'cloche'); s.log.push({ k: 'Fin', l: [f.titre + '.'] });
   }
   /* --- jour --- */
-  debat() { this.say('Le débat est ouvert.'); this.go('debat', this.s.cfg.debat * 1000, { prets: [] }); }
+  debat() { this.say('Le débat est ouvert.'); this.go('debat', this.s.cfg.debat * 1000); }
   peutVoter(p) { return p.alive && !p.saved && !(this.s.voters && !this.s.voters.includes(p.id)); }
   lanceVote(parmi, muet, ballottage) {
     const s = this.s; s.tally = null; s.vote = { parmi: parmi || null, v: {}, muet: !!muet, ballottage: !!ballottage };
@@ -2767,7 +2767,7 @@ class Game {
     if (!st || s.pause) return;
     const T = this.now();
     if (st.key === 'carte') { if (a.t === 'ok') { p.vu = true; if (s.players.every(q => q.vu || !q.online)) this.finish(800); } return; }
-    if (st.key === 'debat') { if (a.t === 'pret' && p.alive) { st.prets = st.prets.includes(id) ? st.prets.filter(x => x !== id) : st.prets.concat(id); if (this.vivants().every(q => !q.online || st.prets.includes(q.id))) st.end = T + 800; } return; }
+    if (st.key === 'debat') return; // le vote démarre à la fin du temps
     if (st.key === 'vote') {
       if (a.t === 'juge' && this.has(p, 'juge') && !p.jugeUsed && p.alive) { p.jugeUsed = true; s.second = true; this.note(p, 'Tu as demandé un deuxième vote.'); return; }
       if (a.t === 'pick' && this.peutVoter(p) && this.cibles(p).includes(a.id)) {
@@ -2836,7 +2836,6 @@ class Game {
       ch = true;
       switch (st.key) {
         case 'carte': this.act(p.id, { t: 'ok' }); break;
-        case 'debat': if (!st.prets.includes(p.id)) this.act(p.id, { t: 'pret' }); break;
         case 'vote': if (A.ids) this.act(p.id, { t: 'pick', id: hasard(A.ids) }); if (this.has(p, 'juge') && !p.jugeUsed && this.rnd() < .2) this.act(p.id, { t: 'juge' }); break;
         case 'loups': {
           if (!this.loup(p)) { if (this.rnd() < .4) this.act(p.id, { t: 'spy' }); break; }
@@ -2861,7 +2860,7 @@ class Game {
     const V = this.vivants(), sauf = f => V.filter(f).map(q => q.id), nom = i => this.P(i).name;
     const B = (l, a, k, off) => ({ l, a, k: k || '', off: !!off }), ok = (l, off) => B(l, { t: 'ok' }, 'fort', off);
     if (st.key === 'carte') return p.vu ? { titre: 'C\'est noté', txt: 'On attend les autres.' } : { titre: 'Ta carte', txt: 'Garde le doigt appuyé sur la carte pour la voir.', carte: p.role, b: [B('J\'ai vu ma carte', { t: 'ok' }, 'fort')] };
-    if (st.key === 'debat') { if (!p.alive) return null; const n = V.filter(q => q.online).length; return { titre: 'Débat', txt: p.puppet ? 'Tu n\'as plus de voix. Il te reste les gestes.' : 'Qui ment ? Accusez, défendez-vous, bluffez.', b: [B((st.prets.includes(p.id) ? 'Attendre encore' : 'Prêt à voter') + ` (${st.prets.length}/${n})`, { t: 'pret' }, st.prets.includes(p.id) ? '' : 'fort')] }; }
+    if (st.key === 'debat') return p.alive ? { titre: 'Débat', txt: (p.puppet ? 'Tu n\'as plus de voix. Il te reste les gestes.' : 'Qui ment ? Accusez, défendez-vous, bluffez.') + ' Le vote démarre à la fin du temps.' } : null;
     if (st.key === 'vote') {
       const b = this.has(p, 'juge') && !p.jugeUsed && p.alive ? [B('Exiger un 2e vote (secret)', { t: 'juge' })] : [];
       if (!p.alive) return null;
@@ -2899,13 +2898,16 @@ class Game {
     return null;
   }
   ordreLoups(L) { return L.slice().sort((a, b) => (a.id + this.s.night) < (b.id + this.s.night) ? -1 : 1).reverse(); }
+  // éliminé, mais il lui reste une décision (dernier tir, choix du Bouc) : il ne doit encore rien apprendre
+  doitAgir(p) { const s = this.s; return !p.alive && s.phase !== 'fin' && s.phase !== 'salon' && ((s.shots || []).includes(p.id) || (s.boucId === p.id && (s.apres === 'boucChoix' || !!(s.step && s.step.key === 'bouc')))); }
   /* --- qui entend qui --- */
   parleA(p) {
     const s = this.s, st = s.step, tous = s.players.filter(q => q !== p && !q.bot && q.online);
     if (s.cfg.mode !== 'distance' || !p) return { a: [], robot: [] };
     if (s.phase === 'salon' || s.phase === 'fin' || s.phase === 'carte') return { a: tous.map(q => q.id), robot: [] };
-    if (s.pause) return { a: tous.filter(q => p.alive || !q.alive).map(q => q.id), robot: [] };
-    if (!p.alive) return { a: tous.filter(q => !q.alive).map(q => q.id), robot: [] };
+    if (this.doitAgir(p)) return { a: [], robot: [] };
+    if (s.pause) return { a: tous.filter(q => p.alive || (!q.alive && !this.doitAgir(q))).map(q => q.id), robot: [] };
+    if (!p.alive) return { a: tous.filter(q => !q.alive && !this.doitAgir(q)).map(q => q.id), robot: [] };
     if (s.phase === 'jour') return { a: p.puppet || (st && st.key === 'vote' && s.vote.muet) ? [] : tous.map(q => q.id), robot: [] };
     if (st && st.key === 'loups' && this.loup(p)) return { a: tous.filter(q => !q.alive || this.loup(q)).map(q => q.id), robot: st.spy && !st.spy.fini ? [st.spy.id] : [] };
     if (st && st.key === 'amoureux' && s.lovers.includes(p.id)) return { a: tous.filter(q => s.lovers.includes(q.id)).map(q => q.id), robot: [] };
@@ -2914,7 +2916,7 @@ class Game {
   /* --- la vue personnelle envoyée à chaque téléphone --- */
   view(id) {
     const s = this.s, me = this.P(id), st = s.step, T = s.pause || this.now(); if (!me) return null;
-    const fin = s.phase === 'fin', salon = s.phase === 'salon', mortVoit = !salon && !me.alive && s.cfg.mortsVoient && !(st && (st.key === 'tir' || st.key === 'bouc') && st.pid === id);
+    const fin = s.phase === 'fin', salon = s.phase === 'salon', mortVoit = !salon && !me.alive && s.cfg.mortsVoient && !this.doitAgir(me);
     const meute = !salon && this.loup(me);
     const d = salon || fin ? null : this.demande(me), v = this.parleA(me);
     const votes = st && st.key === 'vote' ? s.vote.v : null;
@@ -2923,7 +2925,7 @@ class Game {
       cfg: salon || fin || id === s.hote ? s.cfg : { mode: s.cfg.mode, voix: s.cfg.voix, montrerCartes: s.cfg.montrerCartes },
       pb: salon ? this.probleme() : null,
       cartes: !salon && (s.cfg.montrerCartes || fin) ? s.deck : null, centre: !salon && s.centre && s.centre.length ? s.centre : null,
-      me: salon ? { name: me.name } : { name: me.name, role: me.role, power: me.power, alive: me.alive, borrow: me.borrow, puppet: me.puppet, notes: me.notes, amour: st && st.key === 'amoureux' && s.lovers.includes(id) ? this.amant(me).id : null, meute: meute ? s.players.filter(q => q !== me && !q.pris && this.loup(q)).map(q => q.name + (q.alive ? '' : ' (éliminé)')) : null, alerte: me.alerte === s.night && s.night > 0 },
+      me: salon ? { name: me.name } : { name: me.name, role: me.role, power: me.power, alive: me.alive, borrow: me.borrow, puppet: me.puppet, attente: this.doitAgir(me), notes: me.notes, amour: st && st.key === 'amoureux' && s.lovers.includes(id) ? this.amant(me).id : null, meute: meute ? s.players.filter(q => q !== me && !q.pris && this.loup(q)).map(q => q.name + (q.alive ? '' : ' (éliminé)')) : null, alerte: me.alerte === s.night && s.night > 0 },
       players: s.players.map(p => {
         const o = { id: p.id, name: p.name, alive: p.alive, online: p.online, bot: p.bot, peer: p.peer, av: p.av || null }; if (salon) return o;
         if (p.shown || fin || mortVoit || (meute && st && st.key === 'loups' && this.loup(p) && p.alive && p.id !== id)) o.role = p.role;
@@ -2932,7 +2934,7 @@ class Game {
         if (mortVoit && s.lovers && s.lovers.includes(p.id)) o.amour = true;
         if (p.puppet) o.puppet = true; if (p.saved) o.saved = true; if (p.exServante) o.exServante = true;
         if (p.emote) o.emote = { e: p.emote.e, id: p.emote.id };
-        if (votes && votes[p.id]) o.vote = true; if (st && st.key === 'debat' && st.prets.includes(p.id)) o.vote = true;
+        if (votes && votes[p.id]) o.vote = true;
         return o;
       }),
       step: st ? { key: st.key, reste: Math.max(0, st.end - T), dur: st.dur, titre: st.titre || (s.phase === 'nuit' ? (st.key === 'soir' ? 'La nuit tombe' : TITRES[st.key]) : { debat: 'Débat', vote: s.vote && s.vote.ballottage ? 'Deuxième tour' : 'Vote', sentence: 'La sentence', tir: 'Le Chasseur', bouc: 'Le Bouc Émissaire', carte: 'Les cartes' }[st.key]), lines: st.lines || null, muet: st.key === 'vote' && s.vote.muet, cond: st.key === 'sentence' ? s.condamne : null, qui: st.pid || null } : null,
@@ -3378,7 +3380,8 @@ const UI = {
       if (A.lignes) o += `<ul class="tally">${A.lignes.map(l => `<li>${H(l)}</li>`).join('')}</ul>`;
       if (A.cartes) o += `<div class="cartes choix">${A.cartes.map(r => `<div class="carte village"><button class="img" data-act="${attr({ t: 'carte', r })}">${PORTRAITS(r)}</button><span class="nom">${ROLES[r].n}</span></div>`).join('')}</div>`;
       if (A.b && A.b.length) o += `<div class="actions">${A.b.map(b => this.bt(b.l, b.a, b.k, b.off)).join('')}</div>`;
-    } else if (!me.alive) o += `<h2>Tu es éliminé</h2><p>${v.cfg.mode === 'distance' ? 'Tu peux parler avec les autres éliminés. Les vivants ne vous entendent pas.' : 'Regarde la suite, sans rien dire aux vivants.'}</p>`;
+    } else if (me.attente) o += '<h2>Ce n\'est pas fini</h2><p>Il te reste une décision à prendre. Tu verras les rôles après.</p>';
+    else if (!me.alive) o += `<h2>Tu es éliminé</h2><p>${v.cfg.mode === 'distance' ? 'Tu peux parler avec les autres éliminés. Les vivants ne vous entendent pas.' : 'Regarde la suite, sans rien dire aux vivants.'}</p>`;
     else if (v.phase === 'nuit') o += `<h2>Tu dors</h2><p>${me.alerte ? 'La Mère des Loups t\'a visé. Regarde ta carte.' : 'Attrape les étoiles en attendant le matin. Tout le monde touche son écran, comme ça personne ne devine rien.'}</p>`;
     if (st && st.muet) o += '<p class="aide">Vote sans débat : les micros sont coupés.</p>';
     return o || '<p>Un instant…</p>';
